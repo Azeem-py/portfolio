@@ -63,7 +63,7 @@ const METRIC_BADGES = [
 ];
 
 const SECTIONS = {
-  about: "Most of my work starts with a mess: five products with five logins, payouts running on spreadsheets, or a checkout that occasionally charges someone twice. I turn that into one system with clear rules, an auditable ledger and failure states that tell the truth. At Synergify I lead backend delivery across the MCOM ecosystem and the 247GBS product line: Central Hub, Vemtap, the affiliate work marketplace, the commerce and loyalty suite, Groups, Audit and Listank. That work covers 16 products and 6,000+ REST endpoints, and I stay through production: migrations, monitoring, the edge cases and the 2 a.m. payout that must never run twice.",
+  about: "Most of my work starts with a mess: five products with five logins, payouts running on spreadsheets, or a checkout that occasionally charges someone twice. I turn that into one system with clear rules, an auditable ledger and failure states that tell the truth. At Synergify I lead backend delivery across the MCOM ecosystem and the 247GBS product line: Central Hub Solution, Vemtap, the affiliate work marketplace, the commerce and loyalty suite, Groups, Audit and Listank. That work covers 16 products and 6,000+ REST endpoints, and I stay through production: migrations, monitoring, the edge cases and the 2 a.m. payout that must never run twice.",
   skills: [
     {
       category: "Backend & Architecture",
@@ -106,7 +106,7 @@ const EXPERIENCES = [
     period: "Sep 2024 – Present",
     summary: "Lead backend owner for the MCOM ecosystem and 247GBS product line: identity, wallet and billing behind nine products, the affiliate work marketplace, commerce and loyalty, and the newer Groups, Audit and Listank products.",
     highlights: [
-      "Cut new-product integration from weeks to days with MCOM Central Hub (639 endpoints, 144 Prisma models): one OAuth2 identity, double-entry GBP wallet, membership/access-pass catalogue and signed partner API shared by nine products.",
+      "Cut new-product integration from weeks to days with Central Hub Solution (639 endpoints, 144 Prisma models): one OAuth2 identity, double-entry GBP wallet, membership/access-pass catalogue and signed partner API shared by nine products.",
       "Eliminated double payments on retries by moving top-ups, MCOM Pay charges, escrow payouts, refunds and referral commissions onto a double-entry ledger with idempotency keys, holds and Redis/database locks; zero double-spend incidents in production.",
       "Shipped Vemtap (1,326 endpoints, 211 entities, 251 test files) for QR/NFC engagement and offline-first POS; PostGIS nearby-branch lookup stays under 10 ms and replay-safe sync removed duplicate orders.",
       "Shipped the commerce and loyalty suite: MCOM Mall (823 endpoints, 199 entities), Rewards (515/91), Spin (333/99), VCard (649/102) and Links (160/36), with atomic redemption, plan quotas, access passes and OTP-guarded gift-card, voucher and coupon checkout.",
@@ -142,13 +142,13 @@ const EXPERIENCES = [
 
 const PROJECTS = [
   {
-    id: "mcom-central",
+    id: "central-hub-solution",
     featured: true,
-    title: "MCOM_CENTRAL",
+    title: "CENTRAL_HUB_SOLUTION",
     category: "PRODUCTION_SAAS",
     tagline: "One login, wallet and billing hub for nine products, plus the marketplace that pays the people who deliver the work.",
     problem: "Every MCOM product had its own accounts, its own billing and no shared view of what a business owned. Support had to stitch answers together across apps, and every new product rebuilt login and payments from scratch.",
-    description: "I built Central as the source of truth: one OAuth2 login, one double-entry GBP wallet, membership plans and access passes, a signed partner API, and the MCOM Pay ledger behind charges, holds, refunds and payouts. It also runs the affiliate work marketplace where businesses submit service requests, account managers quote and delegate tasks, and affiliates get paid from escrow, plus local affiliate offers that pay points for tracked link clicks.",
+    description: "I built Central Hub Solution as the source of truth: one OAuth2 login, one double-entry GBP wallet, membership plans and access passes, a signed partner API, and the MCOM Pay ledger behind charges, holds, refunds and payouts. It also runs the affiliate work marketplace where businesses submit service requests, account managers quote and delegate tasks, and affiliates get paid from escrow, plus local affiliate offers that pay points for tracked link clicks.",
     outcome: "Nine products now share one identity and one balance. A new product plugs into auth and billing in days instead of weeks, and retries cannot pay a task or charge a card twice.",
     metricBadges: [
       "639 REST Endpoints",
@@ -201,8 +201,8 @@ const PROJECTS = [
     category: "FULL_STACK_SAAS",
     tagline: "A work marketplace that lets a services business delegate, review and pay affiliates without spreadsheets or chasing.",
     problem: "Account managers coordinated hundreds of micro-tasks over chat and spreadsheets. Nobody could say which affiliate was eligible, what had been delivered, or what had already been paid.",
-    description: "I designed and built the full-stack platform (Next.js 16 + NestJS 11): onboarding, verification and quizzes, task assignment, accept/decline with reasons, deliverable review, messaging, referrals, appointments, cross-platform meeting scheduling and wallet earnings. Tasks and balances mirror Central Hub so both sides see the same truth.",
-    outcome: "The whole task lifecycle now runs in one place, from invitation to payout. Eligibility is enforced automatically, account managers get a bridge to Central projects and meetings, and 139 endpoints across 21 models are covered by 14 test files.",
+    description: "I designed and built the full-stack platform (Next.js 16 + NestJS 11): onboarding, verification and quizzes, task assignment, accept/decline with reasons, deliverable review, messaging, referrals, appointments, cross-platform meeting scheduling and wallet earnings. Tasks and balances mirror Central Hub Solution so both sides see the same truth.",
+    outcome: "The whole task lifecycle now runs in one place, from invitation to payout. Eligibility is enforced automatically, account managers get a bridge to Central Hub Solution projects and meetings, and 139 endpoints across 21 models are covered by 14 test files.",
     metricBadges: [
       "139 REST Endpoints",
       "21 DB Models",
@@ -211,10 +211,10 @@ const PROJECTS = [
     ],
     architectureSpecs: [
       "Explicit states, no guesswork: submitted → quoted → assigned → submitted → reviewed → completed, with a mandatory reason every time a task is declined.",
-      "Eligibility enforced in code: only active, verified, onboarded affiliates with a linked Central account and a passed quiz can be delegated work.",
-      "Money mirrored, never duplicated: the affiliate wallet is read from Central, and settlement uses idempotent ledger entries.",
+      "Eligibility enforced in code: only active, verified, onboarded affiliates with a linked Central Hub Solution account and a passed quiz can be delegated work.",
+      "Money mirrored, never duplicated: the affiliate wallet is read from Central Hub Solution, and settlement uses idempotent ledger entries.",
       "Pence, not floats: every affiliate amount is integer pence from quote to charge to payout, eliminating rounding drift.",
-      "One schedule across products: appointments and meetings are proxied to Central so business owners, account managers and consultants reserve the same slots.",
+      "One schedule across products: appointments and meetings are proxied to Central Hub Solution so business owners, account managers and consultants reserve the same slots.",
       "Local reach: region discovery filters by distance from a postcode or location, with a 50-mile radius as the default."
     ],
     stack: ["Next.js", "React", "NestJS", "TypeScript", "PostgreSQL", "TypeORM", "TanStack Query", "Zustand", "Tailwind CSS"],
@@ -255,7 +255,7 @@ const PROJECTS = [
     category: "PRODUCTION_SAAS",
     tagline: "A multi-vendor marketplace where vouchers, gift cards and loyalty points all settle correctly.",
     problem: "Vendors wanted their own storefronts, but the business wanted one checkout that could accept cash, points, gift cards and campaign vouchers without double-spending a customer's balance.",
-    description: "I built the multi-vendor marketplace API and seller tooling: vendor-scoped catalogs, partnerships, orders, bookings, coupons, gift cards, vouchers and settlement, plus access passes, plan quotas, TakeDeals affiliate workflows and OTP-guarded checkout. Every redemption runs through Central's wallet and rewards, and listings filter by Central Hub geography.",
+    description: "I built the multi-vendor marketplace API and seller tooling: vendor-scoped catalogs, partnerships, orders, bookings, coupons, gift cards, vouchers and settlement, plus access passes, plan quotas, TakeDeals affiliate workflows and OTP-guarded checkout. Every redemption runs through Central Hub Solution's wallet and rewards, and listings filter by Central Hub Solution geography.",
     outcome: "One checkout now handles every instrument the ecosystem issues. Atomic deductions and ledger-backed settlement removed the double-spend and stale-reward bugs found when campaigns and checkout were tested end to end, and 823 endpoints across 199 entities are covered by 55 test files.",
     metricBadges: [
       "823 REST Endpoints",
@@ -266,7 +266,7 @@ const PROJECTS = [
     architectureSpecs: [
       "Atomic redemption: row locks plus database transactions keep coupon, gift card, voucher and access-pass use safe under concurrent checkout.",
       "Vendor isolation: scoped catalogs, order routing and settlement ledgers stop one vendor seeing or touching another's data.",
-      "Reward and payment interoperability: MCOM Pay charges, wallet balances, rewards and access passes line up across Mall, Rewards and Central.",
+      "Reward and payment interoperability: MCOM Pay charges, wallet balances, rewards and access passes line up across Mall, Rewards and Central Hub Solution.",
       "Delivery you can audit: gift-card and voucher emails queue through Resend with recipient reconciliation and OTP guards; custom images are compressed and stored in Cloudinary.",
       "Queries that hold up: indexed geo columns (city → borough → high street → local mall) and targeted indexes keep dense product and order tables fast."
     ],
@@ -307,10 +307,10 @@ const PROJECTS = [
     featured: true,
     title: "247GBS_GROUPS",
     category: "PRODUCTION_SAAS",
-    tagline: "Community groups, circles, contacts and chat for local businesses, wired into Central Hub identity and geography.",
+    tagline: "Community groups, circles, contacts and chat for local businesses, wired into Central Hub Solution identity and geography.",
     problem: "Businesses wanted private groups and circles for their contacts, but invitations, membership, location and billing lived in different products. Unknown contacts could not be invited, and every app kept its own idea of the customer.",
-    description: "I built the Groups backend on NestJS, Prisma and Central Hub SSO: guided group hierarchy and setup, group and circle chat, contact invitations that reconcile on sign-up, Central Hub geography (postcode → city → borough → high street → local mall), membership sync and prepaid access passes with a grant ledger.",
-    outcome: "Groups ships with one Central identity, one access model and one chat surface. Access passes provision bundle entitlements at SSO, and 208 endpoints across 29 controllers run on 35 Prisma models.",
+    description: "I built the Groups backend on NestJS, Prisma and Central Hub Solution SSO: guided group hierarchy and setup, group and circle chat, contact invitations that reconcile on sign-up, Central Hub Solution geography (postcode → city → borough → high street → local mall), membership sync and prepaid access passes with a grant ledger.",
+    outcome: "Groups ships with one Central Hub Solution identity, one access model and one chat surface. Access passes provision bundle entitlements at SSO, and 208 endpoints across 29 controllers run on 35 Prisma models.",
     metricBadges: [
       "208 REST Endpoints",
       "35 Prisma Models",
@@ -319,9 +319,9 @@ const PROJECTS = [
     ],
     architectureSpecs: [
       "Invite-by-email works for contacts who have no account yet; when they sign up, pending invitations and circles are claimed and reconciled.",
-      "Geography is shared with Central Hub, so groups, circles and lists resolve from postcode to city, borough, high street and local mall.",
-      "Prepaid access passes live in an append-only grant ledger; purchases, codes, admin grants and Central bundles stack by expiry.",
-      "Group and circle chat keeps ownership and admin roles explicit, including read-only admin groups and membership sync from Central."
+      "Geography is shared with Central Hub Solution, so groups, circles and lists resolve from postcode to city, borough, high street and local mall.",
+      "Prepaid access passes live in an append-only grant ledger; purchases, codes, admin grants and Central Hub Solution bundles stack by expiry.",
+      "Group and circle chat keeps ownership and admin roles explicit, including read-only admin groups and membership sync from Central Hub Solution."
     ],
     stack: ["NestJS", "React", "Vite", "Prisma", "PostgreSQL", "TypeScript", "Resend", "Redis"],
     demo: "https://247gbsgroups.centralhubsolution.com",
@@ -464,7 +464,7 @@ const PROJECTS = [
     category: "LOYALTY_FINTECH",
     tagline: "Loyalty, points and wallet top-ups across Stripe, PayPal and MCOM Pay, with double-spend prevention built in.",
     problem: "Businesses wanted points, stamps and tiered cashback, but topping up and redeeming from the same wallet invited race conditions and duplicate credits.",
-    description: "I built the loyalty engine and customer wallet: point and stamp campaigns, tiered cashback, spend/visit/action earn methods, reward fulfilment from partners and MCOM Mall, top-ups through Stripe, PayPal and MCOM Pay, and entitlement sync back to Central Hub.",
+    description: "I built the loyalty engine and customer wallet: point and stamp campaigns, tiered cashback, spend/visit/action earn methods, reward fulfilment from partners and MCOM Mall, top-ups through Stripe, PayPal and MCOM Pay, and entitlement sync back to Central Hub Solution.",
     outcome: "Campaigns, rewards and top-ups run on one wallet with distributed locks and transaction isolation. Plan variants control targeting, access passes stack by expiry, and signed webhooks confirm every asynchronous payment before credit.",
     metricBadges: [
       "515 REST Endpoints",
@@ -476,7 +476,7 @@ const PROJECTS = [
       "Double-spend prevention: Redis locks plus database transaction isolation across redemption, partner rewards and top-up flows.",
       "Campaign engine: multi-tier multipliers, stamp thresholds, unlimited rewards and expiry automation without bespoke code per campaign.",
       "Plan targeting: Standard, Pro and Pro+ variants control which rewards and campaigns each business can configure, with access passes as a fallback entitlement.",
-      "Webhook verification: signed Stripe, PayPal and MCOM Pay events are the only path to a credit; Central membership updates sync in asynchronously."
+      "Webhook verification: signed Stripe, PayPal and MCOM Pay events are the only path to a credit; Central Hub Solution membership updates sync in asynchronously."
     ],
     stack: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Stripe", "PayPal", "TypeORM"],
     demo: "https://mcomreward.centralhubsolution.com",
@@ -501,7 +501,7 @@ const PROJECTS = [
       "Sectioned card engine: upsertable content blocks and per-card sharing, exchange and redemption controls.",
       "Template lifecycle: claim, apply and duplicate without losing saved content across designs.",
       "Public tracking: unauthenticated slug-based view, scan and share counters wired into analytics events.",
-      "Billing gate: Central SSO with signed webhooks controlling access to paid card features.",
+      "Billing gate: Central Hub Solution SSO with signed webhooks controlling access to paid card features.",
       "Hardening pass: server-side template eligibility, locked sections, ownership checks, throttled auth and PIN unlock, and transactional redemption."
     ],
     stack: ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Redis", "React", "Vite", "Turborepo"],
@@ -553,7 +553,7 @@ const PROJECTS = [
       "Prize campaign engine: reward inventory with QR/code redemption and expiry-aware customer wallets.",
       "Multi-sided portals: business, customer and mall-admin surfaces with RBAC and moderation flows.",
       "Engagement loop: leaderboards, referrals, promotions, events and notification pipelines.",
-      "Central billing: SSO with platform-slug activation and webhook-driven access control."
+      "Central Hub Solution billing: SSO with platform-slug activation and webhook-driven access control."
     ],
     stack: ["NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Next.js", "Tailwind CSS", "Turborepo"],
     demo: "https://mcomspin.centralhubsolution.com",
@@ -662,12 +662,12 @@ const PROJECTS = [
     tagline: "A super-admin control room that shows one customer across every campaign they touch.",
     problem: "Rewards operators were reading five dashboards to answer one question: is this person a real repeat customer, and are they being paid correctly?",
     description: "I built the super-admin backend and dashboard: cross-campaign customer identity, real KPI deltas, entity search, keyboard shortcuts and hardened admin endpoints over the rewards platform.",
-    outcome: "Operators can see one person across campaigns, spot duplicates and follow the money without exports. Admin endpoints are hardened, and the console shares Central SSO instead of a second password.",
+    outcome: "Operators can see one person across campaigns, spot duplicates and follow the money without exports. Admin endpoints are hardened, and the console shares Central Hub Solution SSO instead of a second password.",
     metricBadges: [
       "106 REST Endpoints",
       "23 DB Entities",
       "25 Test Files",
-      "Central Hub SSO"
+      "Central Hub Solution SSO"
     ],
     architectureSpecs: [
       "One customer, many campaigns: identity resolution merges repeated customers without losing per-campaign history.",
@@ -859,9 +859,9 @@ const PROJECTS = [
 const SYSTEM_LOGS = [
   { id: 1, timestamp: "2026-12-24", level: "SUCCESS", message: "MCOM Rewards/Mall: reward redemption, earn methods, gift cards, vouchers and OTP-guarded checkout live." },
   { id: 2, timestamp: "2026-12-23", level: "SUCCESS", message: "Listank: multi-tenant attendance platform with 365 endpoints, 72 models and a 132-operation scoped API." },
-  { id: 3, timestamp: "2026-12-22", level: "SUCCESS", message: "Central Hub: MCOM Pay double-entry ledger, local affiliate offers, meetings and membership sync live." },
+  { id: 3, timestamp: "2026-12-22", level: "SUCCESS", message: "Central Hub Solution: MCOM Pay double-entry ledger, local affiliate offers, meetings and membership sync live." },
   { id: 4, timestamp: "2026-12-18", level: "SUCCESS", message: "Dashboard access control shipped across FundOrDonate, Groups, Mall, VCard and Rewards." },
-  { id: 5, timestamp: "2026-12-01", level: "INFO", message: "247GBS Groups access passes and Central Hub bundle grants live at SSO." },
+  { id: 5, timestamp: "2026-12-01", level: "INFO", message: "247GBS Groups access passes and Central Hub Solution bundle grants live at SSO." },
   { id: 6, timestamp: "2026-11-25", level: "SUCCESS", message: "247GBS Audit: diagnosis and MCOM recommendation engine; signed M2M sharing with FundOrDonate." },
   { id: 7, timestamp: "2026-11-18", level: "INFO", message: "IssueFlow redesign and workspace hardening shipped." },
   { id: 8, timestamp: "2026-10-24", level: "SUCCESS", message: "Sought MVP: deterministic matching where every score explains itself." }
@@ -906,7 +906,7 @@ const callGemini = async (userQuery) => {
     You are the AI interface for Azeem Sanusi's portfolio.
     Persona: Direct, practical backend engineer who explains business problems before technology.
     Profile: Azeem Sanusi, Backend & Platform Engineer (NestJS, TypeScript, PostgreSQL, PostGIS, Redis). 16 Synergify products, 6,000+ endpoints, 2,500+ commits. Lead Backend Developer at Synergify.
-    Flagship work: MCOM Central (identity, wallet and billing hub for nine products, plus an escrow-backed affiliate task marketplace), Vemtap (QR/NFC engagement + offline POS), 247GBS Affiliates, MCOM commerce and loyalty suite, 247GBS Audit, 247GBS Groups, Listank, Vemtap Affiliate, FundOrDonate.
+    Flagship work: Central Hub Solution (identity, wallet and billing hub for nine products, plus an escrow-backed affiliate task marketplace), Vemtap (QR/NFC engagement + offline POS), 247GBS Affiliates, MCOM commerce and loyalty suite, 247GBS Audit, 247GBS Groups, Listank, Vemtap Affiliate, FundOrDonate.
     Independent work: Landmaka (delivery logistics), Sought (explainable hiring marketplace), IssueFlow (multi-tenant tracker), Logos, OurLoop, ByteLog.
     Strength: takes an undefined operational problem and owns it from schema design to production support. Cares about idempotency, permissions and audit trails.
     Resume: Downloadable directly on page.
@@ -937,7 +937,7 @@ const callGemini = async (userQuery) => {
           return `Azeem's resume can be opened in a new tab with VIEW_CV or downloaded with DOWNLOAD_CV, or opened directly at /Azeem_Sanusi_resume.pdf.`;
         }
         if (q.includes("vemtap") || q.includes("synergify") || q.includes("experience") || q.includes("central")) {
-          return `At Synergify, Azeem leads the backend for the MCOM ecosystem and 247GBS product line: Central Hub (639 endpoints, 144 Prisma models) provides one identity, a double-entry GBP wallet, billing and a signed partner API for nine products. He shipped Vemtap (1,326 endpoints, 251 test files), the commerce suite (Mall 823, Rewards 515, Spin 333, VCard 649, Links 160), 247GBS Affiliates (139), 247GBS Audit (123), Groups (208), Listank (365) and the Vemtap Affiliate System (297).`;
+          return `At Synergify, Azeem leads the backend for the MCOM ecosystem and 247GBS product line: Central Hub Solution (639 endpoints, 144 Prisma models) provides one identity, a double-entry GBP wallet, billing and a signed partner API for nine products. He shipped Vemtap (1,326 endpoints, 251 test files), the commerce suite (Mall 823, Rewards 515, Spin 333, VCard 649, Links 160), 247GBS Affiliates (139), 247GBS Audit (123), Groups (208), Listank (365) and the Vemtap Affiliate System (297).`;
         }
         if (q.includes("landmaka") || q.includes("sought") || q.includes("issueflow") || q.includes("project") || q.includes("logo") || q.includes("ourloop") || q.includes("bytelog")) {
           return `Azeem's independent products include Landmaka (delivery logistics with proof of delivery and a 3-call partner API), Sought (a hiring marketplace where every match explains itself), FundOrDonate (UK community funding with rewards), IssueFlow (a multi-tenant tracker built solo in two weeks), Logos (social learning with TF-IDF recommendations), OurLoop (couple app with chat, voice notes, memories and games), ByteLog (local-first Rust analytics) and Loan Sim (simulated lending backend). Live links are on the project cards.`;
@@ -1646,7 +1646,7 @@ const NeuralUplink = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-            placeholder="Ask about Central Hub, Listank, payments, Landmaka..."
+            placeholder="Ask about Central Hub Solution, Listank, payments, Landmaka..."
             className="bg-transparent flex-1 focus:outline-none text-zinc-800 dark:text-zinc-200 placeholder-zinc-400 dark:placeholder-zinc-600 text-xs font-mono min-w-0"
             disabled={isLoading}
           />
