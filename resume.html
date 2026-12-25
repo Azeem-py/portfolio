@@ -6,7 +6,7 @@
   <style>
     @page {
       size: A4;
-      margin: 8mm 11mm;
+      margin: 6.5mm 10mm;
     }
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,8 +15,8 @@
       margin: 0;
       padding: 0;
       font-family: "Times New Roman", Times, "Cambria", Georgia, serif;
-      font-size: 9pt;
-      line-height: 1.22;
+      font-size: 8.9pt;
+      line-height: 1.18;
       color: #111;
       background: #fff;
       -webkit-print-color-adjust: exact;
@@ -25,24 +25,24 @@
     /* Header */
     .header {
       text-align: center;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .header h1 {
-      font-size: 17.5pt;
+      font-size: 17pt;
       font-weight: 700;
       letter-spacing: 0.8px;
       margin: 0 0 2px 0;
       text-transform: uppercase;
     }
     .role-title {
-      font-size: 9.3pt;
+      font-size: 9.1pt;
       font-weight: 700;
       color: #222;
       margin-bottom: 2px;
       letter-spacing: 0.3px;
     }
     .contact-line {
-      font-size: 8.6pt;
+      font-size: 8.5pt;
       color: #222;
     }
     .contact-line a {
@@ -56,24 +56,32 @@
 
     /* Section Headings */
     .section-title {
-      font-size: 9.3pt;
+      font-size: 9.1pt;
       font-weight: 700;
       letter-spacing: 0.6px;
       text-transform: uppercase;
       border-bottom: 1px solid #222;
       padding-bottom: 1px;
-      margin-top: 4.5px;
-      margin-bottom: 2.5px;
+      margin-top: 3.5px;
+      margin-bottom: 2px;
+    }
+
+    /* Summary */
+    .summary {
+      font-size: 8.8pt;
+      line-height: 1.22;
+      text-align: justify;
+      margin-bottom: 1px;
     }
 
     /* Skills */
     .skills-block {
-      font-size: 8.85pt;
-      line-height: 1.25;
-      margin-bottom: 2px;
+      font-size: 8.75pt;
+      line-height: 1.22;
+      margin-bottom: 1px;
     }
     .skill-line {
-      margin-bottom: 1px;
+      margin-bottom: 0.5px;
     }
     .skill-category {
       font-weight: 700;
@@ -81,23 +89,25 @@
 
     /* Entry Blocks */
     .entry {
-      margin-bottom: 3px;
+      margin-bottom: 2.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .entry-row-1 {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       font-weight: 700;
-      font-size: 9.2pt;
+      font-size: 9.1pt;
     }
     .entry-row-2 {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       font-style: italic;
-      font-size: 8.9pt;
+      font-size: 8.8pt;
       color: #222;
-      margin-bottom: 1.5px;
+      margin-bottom: 1px;
     }
     .entry-org {
       font-weight: 700;
@@ -109,20 +119,20 @@
 
     /* Bullet Points */
     ul {
-      margin: 1px 0 2.5px 0;
-      padding-left: 14px;
+      margin: 1px 0 2px 0;
+      padding-left: 13px;
     }
     li {
-      margin-bottom: 1.2px;
+      margin-bottom: 1px;
       padding-left: 1px;
       text-align: justify;
     }
 
     /* Additional Info */
     .additional-line {
-      font-size: 8.7pt;
+      font-size: 8.6pt;
       margin-top: 2px;
-      line-height: 1.25;
+      line-height: 1.22;
     }
     .additional-label {
       font-weight: 700;
@@ -134,9 +144,9 @@
   <!-- HEADER -->
   <header class="header">
     <h1>AZEEM SANUSI</h1>
-    <div class="role-title">Backend Engineer · Node.js · TypeScript · NestJS · PostgreSQL</div>
+    <div class="role-title">Backend &amp; Platform Engineer · NestJS · TypeScript · PostgreSQL · Payments &amp; Multi-Tenant Systems</div>
     <div class="contact-line">
-      Lagos, Nigeria<span class="sep">•</span>
+      Nigeria · Remote (GMT+1)<span class="sep">•</span>
       +234 703 348 6488<span class="sep">•</span>
       <a href="mailto:bljazeem@gmail.com">bljazeem@gmail.com</a><span class="sep">•</span>
       <a href="https://www.devazeem.cv/">devazeem.cv</a><span class="sep">•</span>
@@ -145,14 +155,22 @@
     </div>
   </header>
 
+  <!-- SUMMARY -->
+  <section>
+    <div class="section-title">Profile</div>
+    <p class="summary">
+      Backend engineer who takes ambiguous operations and turns them into systems with clear rules, auditable money and failure states that tell the truth. Lead Backend Developer at Synergify, where I own the MCOM identity, wallet and billing hub behind nine products, the affiliate work marketplace and the wider 247GBS product line. I have shipped 6,000+ REST endpoints across 16 products in fintech, loyalty, logistics and marketplaces, and I stay through production: data modelling, migrations, idempotency, audit trails and the 2 a.m. payout that must never run twice. Strongest when the problem is not fully defined yet.
+    </p>
+  </section>
+
   <!-- TECHNICAL SKILLS -->
   <section>
     <div class="section-title">Technical Skills</div>
     <div class="skills-block">
-      <div class="skill-line"><span class="skill-category">Languages & Frameworks:</span> TypeScript, JavaScript, Node.js, NestJS, Express, Next.js, React, SQL, Python</div>
-      <div class="skill-line"><span class="skill-category">Databases & Architecture:</span> PostgreSQL (PostGIS), Redis, Prisma, TypeORM, RESTful APIs, WebSockets, Socket.io, Microservices</div>
-      <div class="skill-line"><span class="skill-category">Payments & Security:</span> Paystack, Stripe, PayPal, Distributed Locks, Idempotency, HMAC-SHA256 SSO, OAuth, RBAC, 2FA</div>
-      <div class="skill-line"><span class="skill-category">DevOps & Tooling:</span> Docker, Git, GitHub Actions, BullMQ, Jest, Supertest, Linux, Turborepo</div>
+      <div class="skill-line"><span class="skill-category">Languages &amp; Frameworks:</span> TypeScript, JavaScript, Node.js, NestJS, Express, Next.js, React, SQL, Python, Rust</div>
+      <div class="skill-line"><span class="skill-category">Data &amp; Architecture:</span> PostgreSQL (PostGIS), Prisma, TypeORM, Redis, REST / OpenAPI, WebSockets / Socket.IO, BullMQ, RabbitMQ, Turborepo, multi-tenant design</div>
+      <div class="skill-line"><span class="skill-category">Payments &amp; Identity:</span> MCOM Pay, Stripe, PayPal, Paystack, OAuth2 / SSO, RS256 &amp; HMAC service auth, double-entry ledgers, escrow, idempotency, RBAC, 2FA, webhooks</div>
+      <div class="skill-line"><span class="skill-category">Delivery &amp; Quality:</span> Docker, GitHub Actions, Jest, Vitest, Supertest, Playwright, Resend / Termii / WhatsApp, Cloudinary, Linux, production migrations &amp; runbooks</div>
     </div>
   </section>
 
@@ -171,95 +189,188 @@
         <span class="entry-date">Sep 2024 – Present</span>
       </div>
       <ul>
-        <li>Architected production backend infrastructure across 5 core applications using NestJS, PostgreSQL, and Redis, sustaining 50,000+ monthly requests with 99.9% API uptime</li>
-        <li>Engineered QR/NFC customer engagement POS engine with PostGIS geolocation, enabling real-time check-ins and offline data synchronization across 100+ active merchant venues</li>
-        <li>Built multi-vendor marketplace platform supporting 50+ onboarded vendors with automated catalog sync, reducing average checkout response latency to under 120ms</li>
-        <li>Designed rewards and loyalty platform processing points, cashback, and wallet redemptions via Stripe and PayPal, securing over $25,000 in monthly transaction volume</li>
-        <li>Implemented multi-tier affiliate program with KYC verification and automated Paystack disbursements, reducing manual payout overhead by 90%</li>
-        <li>Hardened payment pipelines with Redis distributed locks and idempotency keys, eliminating duplicate credit errors and race conditions across 100% of payment flows</li>
-        <li>Created centralized single sign-on (SSO) utilizing HMAC-SHA256 service-to-service authentication, standardizing secure access across all distributed services</li>
+        <li>Own backend delivery for 16 Synergify products across the MCOM ecosystem and 247GBS product line (6,000+ REST endpoints, 2,500+ commits), sustaining 50,000+ monthly requests at 99.9% uptime</li>
+        <li>Cut new-product integration from weeks to days with MCOM Central Hub (639 endpoints, 144 Prisma models): one OAuth2 identity, double-entry GBP wallet, membership/access-pass catalogue and signed partner API shared by nine products, plus UK postcode → city/borough/high-street/local-mall resolution</li>
+        <li>Eliminated double payments on retries by moving top-ups, MCOM Pay charges, escrow task payouts, refunds and versioned referral commissions onto a double-entry ledger with idempotency keys, holds and Redis/database locks; zero double-spend incidents in production</li>
+        <li>Shipped Vemtap (1,326 endpoints, 211 entities, 251 test files) for QR/NFC engagement and offline-first POS; PostGIS nearby-branch queries stay under 10 ms and replay-safe sync removed duplicate orders</li>
+        <li>Shipped five commerce and loyalty products: MCOM Mall (823 endpoints, 199 entities), Rewards (515/91), Spin (333/99), VCard (649/102) and Links/McomQLink (160/36), with atomic redemption, plan quotas, prepaid access passes and OTP-guarded gift-card, voucher and coupon checkout</li>
+        <li>Built the 247GBS Affiliates work marketplace (139 endpoints) end to end: requests, account-manager quoting, task delegation with mandatory decline reasons, deliverable review and escrow payouts, with eligibility and integer-pence amounts enforced server-side</li>
+        <li>Built the Vemtap Affiliate System (297 endpoints, 58 Prisma models, 53 test files): field market mapping, lead funnel, duplicate detection, KYC, WhatsApp/SMS follow-ups and Paystack commissions, scoped by role and line manager</li>
+        <li>Built 247GBS Groups (208 endpoints, 35 models: circles, chat, contact invites and access passes), 247GBS Audit (123 endpoints, 19 test files: triage, sector calculators, diagnosis and M2M sharing to FundOrDonate) and the 247GBS Rewards super-admin backend (106 endpoints: cross-campaign customer identity)</li>
+        <li>Built Listank end to end (365 endpoints, 72 Prisma models, 15 test files): multi-tenant attendance and workforce management with geofenced device-bound proofs, schedules, activity reports, self-service subscriptions and a 132-operation scoped API with 33 scopes and signed webhooks</li>
+        <li>Hardened reward issuance, reservation, redemption and expiry across FundOrDonate (229 endpoints, 35 models), Mall and Rewards; shipped admin-controlled dashboard navigation access across five products with API guards, audit logs and preview tokens; cut admin user drill-down time ~30× with caching and query redesign</li>
       </ul>
     </div>
 
-    <!-- WooManager -->
+    <!-- Independent -->
     <div class="entry">
       <div class="entry-row-1">
-        <span class="entry-org">WooManager</span>
+        <span class="entry-org">Independent Product Engineering</span>
         <span class="entry-location">Remote</span>
       </div>
       <div class="entry-row-2">
-        <span>Backend Engineer (Contract)</span>
-        <span class="entry-date">Jan 2024 – Aug 2024</span>
+        <span>Client &amp; Personal Products</span>
+        <span class="entry-date">2023 – Present</span>
       </div>
       <ul>
-        <li>Engineered custom WooCommerce ERP integration service using NestJS, synchronizing 10,000+ catalog inventory items and reducing stockout mismatches by 95%</li>
-        <li>Developed modular REST API endpoints and standardized React Query hooks, accelerating frontend dashboard load speeds by 40%</li>
-      </ul>
-    </div>
-
-    <!-- AffiliateBase -->
-    <div class="entry">
-      <div class="entry-row-1">
-        <span class="entry-org">AffiliateBase</span>
-        <span class="entry-location">Remote</span>
-      </div>
-      <div class="entry-row-2">
-        <span>Backend Developer (Contract)</span>
-        <span class="entry-date">Jul 2023 – Dec 2023</span>
-      </div>
-      <ul>
-        <li>Built Django REST Framework backend with Next.js frontend integration, implementing bulk data ingestion pipelines that processed 5,000+ records in under 3 seconds</li>
-        <li>Implemented server-side rendered (SSG) product pages, optimizing search indexing and driving a 30% increase in organic search traffic</li>
-      </ul>
-    </div>
-
-    <!-- Yurshorpe -->
-    <div class="entry">
-      <div class="entry-row-1">
-        <span class="entry-org">Yurshorpe</span>
-        <span class="entry-location">Remote</span>
-      </div>
-      <div class="entry-row-2">
-        <span>Software Engineer (Contract)</span>
-        <span class="entry-date">Apr 2023 – Jun 2023</span>
-      </div>
-      <ul>
-        <li>Developed real-time buyer-seller messaging architecture using Firebase and WebSockets, facilitating instant chat delivery for 2,000+ active customer interactions</li>
+        <li>Landmaka: last-mile delivery platform (99 endpoints, 19 models, 19 test files) with structured location capture (gate, landmark, unit path), route optimisation for 5–12 stops, signed proof of delivery, consent links and a 3-call partner API</li>
+        <li>Sought: two-sided contract hiring marketplace (93 endpoints, 23 models, 9 test files) with deterministic matching that filters by real availability and returns per-dimension reasons plus a plain-English rationale for every score</li>
+        <li>IssueFlow: multi-tenant issue tracker built solo in ~2 weeks (41 endpoints, 10 models, 2026) with strict database and guard-level tenant isolation, per-project numbering, Kanban workflows, offline PWA, Web Push and Cmd+K; live and open source</li>
+        <li>WooManager: NestJS + WooCommerce ERP sync for 10,000+ inventory items, cutting stockout mismatches by 95% and improving dashboard load by 40%</li>
+        <li>AffiliateBase / Yurshorpe: bulk ingestion of 5,000+ records in under 3 seconds, SSG pages that lifted organic traffic 30%, and real-time buyer-seller messaging for 2,000+ users</li>
+        <li>Logos (CampusConnect): 133-endpoint social learning platform with 30 Prisma models, TF-IDF recommendations, Redis caching and offline PWA; OurLoop: Next.js 16 couple app with real-time chat, voice notes, camera memories, mini-games, Google OAuth, PWA and Web Push</li>
+        <li>ByteLog: Rust daemon, CLI and TUI with SQLite, cross-platform collectors and local-only usage analytics; Loan Sim: Bun + Hono lending simulation with double-entry ledger, HMAC webhooks, 29 Prisma models and 36 tests</li>
       </ul>
     </div>
   </section>
 
-  <!-- PROJECTS -->
+  <!-- SELECTED PROJECTS -->
   <section>
-    <div class="section-title">Projects</div>
+    <div class="section-title">Selected Projects</div>
 
     <div class="entry">
       <div class="entry-row-1">
-        <span class="entry-org">Logos – Open-Source Collaborative Learning Platform</span>
-        <span class="entry-location">Open Source</span>
+        <span class="entry-org">MCOM Central — Identity, Wallet &amp; Billing Hub</span>
+        <span class="entry-location">centralhubsolution.com</span>
       </div>
       <div class="entry-row-2">
-        <span>Creator & Full-Stack Developer</span>
-        <span class="entry-date">May 2024 – Jun 2024</span>
+        <span>Lead Backend Developer · Synergify</span>
+        <span class="entry-date">2024 – Present</span>
       </div>
       <ul>
-        <li>Developed custom TF-IDF keyword extraction and search indexing engine, matching relevant educational feeds to users with 85% topic relevance</li>
-        <li>Integrated Redis caching layer and optimized SQL joins, cutting query response times by 60% across high-volume community discussion threads</li>
+        <li>Replaced per-product accounts and billing with one OAuth2 identity, one double-entry GBP wallet and a signed partner API shared by nine products; 639 endpoints, 144 Prisma models, 65 controllers</li>
+        <li>Built the affiliate work marketplace inside Central: requests, account-manager quoting, task delegation, review and escrow payouts; retries cannot double-pay a task</li>
       </ul>
     </div>
 
     <div class="entry">
       <div class="entry-row-1">
-        <span class="entry-org">IssueFlow – Multi-Tenant Issue Tracking Platform</span>
+        <span class="entry-org">Vemtap — QR/NFC Engagement &amp; Offline POS</span>
+        <span class="entry-location">vemtap.com</span>
+      </div>
+      <div class="entry-row-2">
+        <span>Lead Backend Developer · Synergify</span>
+        <span class="entry-date">2024 – Present</span>
+      </div>
+      <ul>
+        <li>Built tap-to-earn, nearby branch discovery, live staff messaging and an offline-first POS; PostGIS branch lookup runs under 10 ms and replay-safe sync removed duplicate orders</li>
+        <li>Scaled to 1,326 endpoints, 211 entities and 251 test files in production</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row-1">
+        <span class="entry-org">247GBS Affiliates — Work Marketplace</span>
+        <span class="entry-location">247gbsaffiliates.centralhubsolution.com</span>
+      </div>
+      <div class="entry-row-2">
+        <span>Full-Stack Engineer · Synergify</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <ul>
+        <li>Designed the task lifecycle from invite and quote through delegation, QA review and payout, with mandatory decline reasons, server-side eligibility and integer pence end to end (139 endpoints, 21 models, 14 test files)</li>
+        <li>Added the account-manager project bridge, appointments and cross-platform meeting scheduling, referral earnings, Central wallet view and a 50-mile radius directory search</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row-1">
+        <span class="entry-org">247GBS Groups — Community Groups &amp; Circles</span>
+        <span class="entry-location">247gbsgroups.centralhubsolution.com</span>
+      </div>
+      <div class="entry-row-2">
+        <span>Backend Engineer · Synergify</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <ul>
+        <li>Built group and circle hierarchy, group chat, contact invitations that reconcile on Central sign-up, Central geography sync and prepaid access passes (208 endpoints, 35 Prisma models)</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row-1">
+        <span class="entry-org">Listank — Attendance &amp; Workforce Platform</span>
+        <span class="entry-location">listank.qrthrive.com</span>
+      </div>
+      <div class="entry-row-2">
+        <span>Backend Engineer · Synergify</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <ul>
+        <li>Built a multi-tenant attendance and workforce platform end to end: geofenced device-bound attendance proofs, schedules, shifts, activity reports, subscriptions and a 132-operation scoped API with 33 scopes and signed webhooks (365 endpoints, 72 models, 15 test files)</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row-1">
+        <span class="entry-org">247GBS Audit — Stock &amp; Capacity Audit Platform</span>
+        <span class="entry-location">247gbsaudit.centralhubsolution.com</span>
+      </div>
+      <div class="entry-row-2">
+        <span>Backend Engineer · Synergify</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <ul>
+        <li>Built public pre-audit triage, sector calculators, admin-configurable diagnosis and a recommendation engine, plus signed M2M data sharing to FundOrDonate (123 endpoints, 17 entities, 19 test files)</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row-1">
+        <span class="entry-org">FundOrDonate — UK Community Funding Platform</span>
+        <span class="entry-location">fundordonate.centralhubsolution.com</span>
+      </div>
+      <div class="entry-row-2">
+        <span>Backend Engineer · Synergify</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <ul>
+        <li>Built campaigns, contributions, rewards and memberships on a four-level UK geography (city → borough → high street → business); 229 endpoints and 35 Prisma models</li>
+        <li>Hardened reward issuance, reservation, redemption and expiry across FundOrDonate, Mall and Rewards; added capability-gated plans, access passes and dashboard navigation access control</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row-1">
+        <span class="entry-org">Landmaka — Last-Mile Delivery Platform</span>
+        <span class="entry-location">Partner API</span>
+      </div>
+      <div class="entry-row-2">
+        <span>Creator &amp; Backend Engineer</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <ul>
+        <li>Structured location capture (gate, landmark, unit path), route optimisation for 5–12 stops, rider cockpit, consent links and signed proof of delivery; partners integrate in 3 API calls with scoped keys and webhooks (99 endpoints, 19 models, 19 test files)</li>
+        <li>Every delivery keeps a versioned location and audit trail instead of relying on “the rider said so”</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row-1">
+        <span class="entry-org">Sought — Explainable Contract Hiring</span>
+        <span class="entry-location">MVP</span>
+      </div>
+      <div class="entry-row-2">
+        <span>Creator &amp; Full-Stack Engineer</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <ul>
+        <li>Built a two-sided marketplace where employers publish a contract once and get a ranked shortlist; matching is deterministic, unit-tested and filtered by real availability before offers</li>
+        <li>Every score ships with per-dimension reasons and a one-sentence rationale; matching reasons are visible and payment does not change ranking</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-row-1">
+        <span class="entry-org">IssueFlow — Multi-Tenant Issue Tracker</span>
         <span class="entry-location">issuefloww.vercel.app</span>
       </div>
       <div class="entry-row-2">
-        <span>Creator & Full-Stack Developer</span>
-        <span class="entry-date">Aug 2024</span>
+        <span>Creator &amp; Full-Stack Engineer</span>
+        <span class="entry-date">2026</span>
       </div>
       <ul>
-        <li>Architected full-stack SaaS issue tracker supporting multi-tenant isolation, role-based permissions, and custom kanban workflows using NestJS, React, and PostgreSQL</li>
-        <li>Implemented optimistic UI state updates, tag indexing, and automated Web Push notifications, maintaining sub-100ms client interaction latency</li>
+        <li>Shipped a Jira-style SaaS solo in ~2 weeks with strict tenant isolation, per-project numbering, Kanban workflows, Web Push, Cmd+K and offline PWA background sync; live and open source (41 endpoints, 10 models)</li>
       </ul>
     </div>
   </section>
@@ -276,7 +387,7 @@
         <span>B.Sc. in Statistics</span>
       </div>
       <ul>
-        <li>Final-Year Project: Engineered a hybrid recommendation engine utilizing TF-IDF and collaborative filtering, achieving 86% recommendation accuracy across test datasets</li>
+        <li>Final-Year Project: hybrid recommendation engine using TF-IDF and collaborative filtering, achieving 86% recommendation accuracy on test datasets</li>
         <li>Quantitative Coursework: Stochastic Modeling, Time Series Forecasting, Multivariate Analysis, Probability Theory, Linear Algebra, Statistical Inference</li>
       </ul>
     </div>
@@ -284,8 +395,9 @@
 
   <!-- ADDITIONAL INFORMATION -->
   <div class="additional-line">
+    <span class="additional-label">Availability:</span> Open to backend, platform and payments roles · Remote (GMT+1, 4–9h overlap with US/EU) <span class="sep" style="margin: 0 5px; color: #555;">•</span>
     <span class="additional-label">Languages:</span> English (Fluent), Yoruba (Native) <span class="sep" style="margin: 0 5px; color: #555;">•</span>
-    <span class="additional-label">Interests:</span> Blitz chess & tournament analysis, tactical esports, non-fiction & literature reading
+    <span class="additional-label">Interests:</span> Blitz chess &amp; tournament analysis, tactical esports, non-fiction &amp; literature
   </div>
 
 </body>

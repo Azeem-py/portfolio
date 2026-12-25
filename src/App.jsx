@@ -37,8 +37,8 @@ import {
 
 const CONFIG = {
   name: "AZEEM SANUSI",
-  role: "BACKEND & DISTRIBUTED SYSTEMS ENGINEER",
-  subRole: "Node.js · TypeScript · NestJS · PostgreSQL",
+  role: "BACKEND & PLATFORM ENGINEER",
+  subRole: "NestJS · TypeScript · PostgreSQL · Payments & Multi-Tenant Systems",
   email: "bljazeem@gmail.com",
   phone: "+234 703 348 6488",
   phoneRaw: "+2347033486488",
@@ -56,12 +56,14 @@ const CONFIG = {
 };
 
 const METRIC_BADGES = [
-  { label: "PRODUCTION_APIS", value: "9+", sub: "Shipped from scratch" },
+  { label: "PRODUCTION_PLATFORMS", value: "20+", sub: "Shipped end-to-end" },
+  { label: "REST_ENDPOINTS", value: "6,000+", sub: "Designed & maintained" },
+  { label: "DOUBLE_SPENDS", value: "0", sub: "Across live payment flows" },
   { label: "REMOTE_OVERLAP", value: "4–9h", sub: "US/EU · GMT+1" }
 ];
 
 const SECTIONS = {
-  about: "Lead Backend Engineer (NestJS, TypeScript, PostgreSQL) — shipped 9+ production APIs and 2,800+ REST endpoints across loyalty, marketplace, and fintech platforms. I own systems end-to-end: schema design to battle-tested production. Full details in my CV below.",
+  about: "Most of my work starts with a mess: five products with five logins, payouts running on spreadsheets, or a checkout that occasionally charges someone twice. I turn that into one system with clear rules, an auditable ledger and failure states that tell the truth. At Synergify I lead backend delivery across the MCOM ecosystem and the 247GBS product line: Central Hub, Vemtap, the affiliate work marketplace, the commerce and loyalty suite, Groups, Audit and Listank. That work covers 16 products and 6,000+ REST endpoints, and I stay through production: migrations, monitoring, the edge cases and the 2 a.m. payout that must never run twice.",
   skills: [
     {
       category: "Backend & Architecture",
@@ -76,22 +78,22 @@ const SECTIONS = {
     {
       category: "Payments & Fintech",
       icon: CreditCard,
-      skills: ["Paystack (KYC & Payouts)", "Stripe (Webhooks/Subs)", "PayPal", "Idempotency & Concurrency Guards"]
+      skills: ["MCOM Pay", "Paystack (KYC & Payouts)", "Stripe (Webhooks/Subs)", "PayPal", "Double-Entry Ledgers", "Idempotency & Concurrency Guards"]
     },
     {
       category: "Real-Time & Distributed",
       icon: Zap,
-      skills: ["Socket.io", "BullMQ (Job Queues)", "Cron Schedulers", "Event-Driven Flows", "Concurrency Locks"]
+      skills: ["Socket.io", "BullMQ (Job Queues)", "RabbitMQ", "Cron Schedulers", "Event-Driven Flows", "Concurrency Locks"]
     },
     {
       category: "Auth & Security",
       icon: ShieldCheck,
-      skills: ["JWT & Refresh Tokens", "HMAC-SHA256 SSO", "RBAC / 2FA", "Google OAuth & Passport", "Rate Limiting"]
+      skills: ["JWT & Refresh Tokens", "OAuth2 / HMAC-SHA256 SSO", "RBAC / 2FA", "Google OAuth & Passport", "Rate Limiting"]
     },
     {
       category: "Full-Stack & Delivery",
       icon: Code2,
-      skills: ["React / Next.js", "Tailwind CSS", "Docker", "Turborepo", "GitHub Actions", "Jest / Supertest"]
+      skills: ["React / Next.js", "Tailwind CSS", "Docker", "Turborepo", "GitHub Actions", "Jest / Supertest / Playwright"]
     }
   ]
 };
@@ -102,23 +104,29 @@ const EXPERIENCES = [
     company: "Synergify",
     type: "Remote",
     period: "Sep 2024 – Present",
-    summary: "Lead backend owner for the MCOM ecosystem — hub-and-spoke platform (NestJS, PostgreSQL, Redis) with MCOM Solutions Central as identity + billing hub for Mall, Rewards, Spin, VCard, Links and QR-Thrive.",
+    summary: "Lead backend owner for the MCOM ecosystem and 247GBS product line: identity, wallet and billing behind nine products, the affiliate work marketplace, commerce and loyalty, and the newer Groups, Audit and Listank products.",
     highlights: [
-      "Built Central auth: OAuth2 SSO + short-lived JWT handshake + HMAC-SHA256 data-sharing with JIT provisioning for one login across all platforms.",
-      "Built Central payments: Stripe/PayPal + centralized wallet, memberships/packages, proxied in-app checkout, and HMAC-signed webhooks syncing entitlements.",
-      "Shipped spoke services on shared contracts (plans CRUD, permissions gates), sustaining 50,000+ monthly requests at 99.9% uptime."
+      "Cut new-product integration from weeks to days with MCOM Central Hub (639 endpoints, 144 Prisma models): one OAuth2 identity, double-entry GBP wallet, membership/access-pass catalogue and signed partner API shared by nine products.",
+      "Eliminated double payments on retries by moving top-ups, MCOM Pay charges, escrow payouts, refunds and referral commissions onto a double-entry ledger with idempotency keys, holds and Redis/database locks; zero double-spend incidents in production.",
+      "Shipped Vemtap (1,326 endpoints, 211 entities, 251 test files) for QR/NFC engagement and offline-first POS; PostGIS nearby-branch lookup stays under 10 ms and replay-safe sync removed duplicate orders.",
+      "Shipped the commerce and loyalty suite: MCOM Mall (823 endpoints, 199 entities), Rewards (515/91), Spin (333/99), VCard (649/102) and Links (160/36), with atomic redemption, plan quotas, access passes and OTP-guarded gift-card, voucher and coupon checkout.",
+      "Built the 247GBS Affiliates work marketplace (139 endpoints) and Vemtap Affiliate System (297 endpoints, 58 models, 53 test files): quoting, delegation, review and escrow payouts on one side; field market mapping, lead funnel, KYC, WhatsApp/SMS follow-ups and Paystack commissions on the other.",
+      "Built 247GBS Groups (208 endpoints, 35 models), 247GBS Audit (123 endpoints, 19 test files), 247GBS Rewards Console (106 endpoints) and Listank (365 endpoints, 72 models, 132-operation scoped API with 33 scopes and signed webhooks).",
+      "Hardened reward lifecycle across FundOrDonate (229 endpoints, 35 models), Mall and Rewards; shipped admin-controlled dashboard navigation access across five products and cut admin user drill-down time ~30×; added UK postcode → city/borough/high-street/local-mall resolution."
     ]
   },
   {
-    role: "Software Engineer (Contract)",
-    company: "Independent Client Engagements",
+    role: "Independent Product Engineer",
+    company: "Client & Personal Products",
     type: "Remote",
-    period: "2023 – 2024",
-    summary: "Delivered scalable backend systems, ERP synchronization pipelines, and real-time messaging services.",
+    period: "2023 – Present",
+    summary: "Design and ship products end to end for clients and for myself, from the data model and API to the dashboard someone actually uses every day.",
     highlights: [
-      "WooManager: Custom WooCommerce ERP backend in NestJS synchronizing 10,000+ catalog inventory items, cutting stockout mismatches by 95%.",
-      "AffiliateBase: Django REST Framework + Next.js ingestion pipelines processing 5,000+ records in <3s with SSG SEO optimization.",
-      "Yurshorpe: Real-time buyer-seller messaging architecture with Firebase and WebSockets for 2,000+ active customer interactions."
+      "Landmaka: logistics platform for last-50-metre delivery (99 endpoints, 19 models, 19 test files) with structured location capture, route optimisation, proof of delivery and a 3-call partner API, so merchants keep their existing dispatch stack.",
+      "Sought: two-sided contract hiring marketplace (93 endpoints, 23 models, 9 test files) with deterministic matching; every score carries per-dimension reasons and a plain-English rationale instead of a black-box rank.",
+      "IssueFlow: multi-tenant issue tracker built solo in ~2 weeks (41 endpoints, 10 models, 2026) with strict tenant isolation, offline PWA support and Web Push; live and open source.",
+      "WooManager / AffiliateBase / Yurshorpe: ERP sync for 10,000+ inventory items (95% fewer stockout mismatches), bulk ingestion of 5,000+ records in under 3s, and real-time buyer-seller messaging for 2,000+ users.",
+      "Logos (CampusConnect): social learning platform with 133 endpoints, 30 Prisma models and 14 test files, TF-IDF recommendations, Redis caching and offline PWA; OurLoop: Next.js 16 couple app with real-time chat, voice notes, camera memories, mini-games, Google OAuth, PWA and Web Push."
     ]
   },
   {
@@ -134,26 +142,109 @@ const EXPERIENCES = [
 
 const PROJECTS = [
   {
+    id: "mcom-central",
+    featured: true,
+    title: "MCOM_CENTRAL",
+    category: "PRODUCTION_SAAS",
+    tagline: "One login, wallet and billing hub for nine products, plus the marketplace that pays the people who deliver the work.",
+    problem: "Every MCOM product had its own accounts, its own billing and no shared view of what a business owned. Support had to stitch answers together across apps, and every new product rebuilt login and payments from scratch.",
+    description: "I built Central as the source of truth: one OAuth2 login, one double-entry GBP wallet, membership plans and access passes, a signed partner API, and the MCOM Pay ledger behind charges, holds, refunds and payouts. It also runs the affiliate work marketplace where businesses submit service requests, account managers quote and delegate tasks, and affiliates get paid from escrow, plus local affiliate offers that pay points for tracked link clicks.",
+    outcome: "Nine products now share one identity and one balance. A new product plugs into auth and billing in days instead of weeks, and retries cannot pay a task or charge a card twice.",
+    metricBadges: [
+      "639 REST Endpoints",
+      "144 Prisma Models",
+      "9 Products Integrated",
+      "Double-Entry Wallet Ledger"
+    ],
+    architectureSpecs: [
+      "One identity everywhere: OAuth2 SSO, short-lived JWTs and per-app signed service tokens; users and businesses are provisioned just in time on first visit.",
+      "Money you can audit: GBP wallet balances, MCOM Pay charges, holds, refunds, escrow payouts and referral commissions all post to a double-entry ledger with idempotency keys.",
+      "Commercial rules as code: per-tier task quotas, white-label access, partner grants, coupons and plan access passes, with feature flags that return a clear 503 instead of a broken screen.",
+      "Local growth: UK postcodes resolve to city → borough → high street → local mall; local affiliate offers earn points on tracked link clicks and redeem through a controlled reward catalogue.",
+      "Operational control: admin-controlled dashboard navigation per audience gates both routes and API endpoints, with audit logs and preview tokens; admin user drill-down is ~30× faster."
+    ],
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Stripe", "PayPal", "OAuth2 / JWT"],
+    demo: "https://centralhubsolution.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
     id: "vemtap",
     featured: true,
     title: "VEMTAP",
     category: "PRODUCTION_SAAS",
-    tagline: "QR/NFC Customer Engagement Platform & Offline POS",
+    tagline: "Turns a tap or scan into a customer relationship, even when the venue loses internet.",
+    problem: "Venues wanted QR/NFC check-ins, offers and orders, but staff work on tablets with unreliable connectivity. Duplicate orders and lost taps were costing them customers and money.",
+    description: "I built the platform behind tap-to-earn, nearby branch discovery, live messaging and a POS that keeps working offline. Staff can take orders, redeem rewards and sync later without charging anyone twice.",
+    outcome: "1,326 endpoints, 211 entities and 251 test files are in production. Offline queues plus idempotent sync removed the duplicate-order class of bugs, and PostGIS keeps nearby-branch lookup under 10 ms.",
     metricBadges: [
-      "813 REST Endpoints",
-      "106 Controllers",
-      "148 DB Entities",
-      "148 Test Suites"
+      "1,326 REST Endpoints",
+      "251 Test Files",
+      "211 DB Entities",
+      "Offline-First POS"
     ],
-    description: "Architected and shipped an enterprise-grade QR/NFC customer engagement platform and offline POS system for physical business venues.",
     architectureSpecs: [
-      "PostGIS Spatial Engine: Sub-10ms geospatial querying for nearby branch & store discovery.",
-      "Offline-Capable POS: Conflict-free offline sync queue with transaction idempotency.",
-      "Real-Time Messaging: Socket.io bidirectional channels for live order and interaction alerts.",
-      "Rigorous Quality: 148 automated unit and E2E test suites ensuring zero regression."
+      "Offline that behaves: a durable sync queue with transaction idempotency, so reconnecting replays safely instead of double-charging a customer.",
+      "Location at tap speed: PostGIS spatial queries resolve the nearest branch in under 10 ms across dense store data.",
+      "Live operations: Socket.io channels push order and interaction alerts to staff as they happen.",
+      "Confidence to change things: 251 test files protect the money and loyalty paths before every release."
     ],
-    stack: ["NestJS", "TypeScript", "PostgreSQL", "PostGIS", "Redis", "Socket.io", "TypeORM", "NFC Tech"],
-    demo: "https://vemtap.vercel.app/",
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "PostGIS", "Redis", "Socket.io", "TypeORM", "NFC"],
+    demo: "https://vemtap.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "247gbs-affiliates",
+    featured: true,
+    title: "247GBS_AFFILIATES",
+    category: "FULL_STACK_SAAS",
+    tagline: "A work marketplace that lets a services business delegate, review and pay affiliates without spreadsheets or chasing.",
+    problem: "Account managers coordinated hundreds of micro-tasks over chat and spreadsheets. Nobody could say which affiliate was eligible, what had been delivered, or what had already been paid.",
+    description: "I designed and built the full-stack platform (Next.js 16 + NestJS 11): onboarding, verification and quizzes, task assignment, accept/decline with reasons, deliverable review, messaging, referrals, appointments, cross-platform meeting scheduling and wallet earnings. Tasks and balances mirror Central Hub so both sides see the same truth.",
+    outcome: "The whole task lifecycle now runs in one place, from invitation to payout. Eligibility is enforced automatically, account managers get a bridge to Central projects and meetings, and 139 endpoints across 21 models are covered by 14 test files.",
+    metricBadges: [
+      "139 REST Endpoints",
+      "21 DB Models",
+      "14 Test Files",
+      "Escrow-Backed Payouts"
+    ],
+    architectureSpecs: [
+      "Explicit states, no guesswork: submitted → quoted → assigned → submitted → reviewed → completed, with a mandatory reason every time a task is declined.",
+      "Eligibility enforced in code: only active, verified, onboarded affiliates with a linked Central account and a passed quiz can be delegated work.",
+      "Money mirrored, never duplicated: the affiliate wallet is read from Central, and settlement uses idempotent ledger entries.",
+      "Pence, not floats: every affiliate amount is integer pence from quote to charge to payout, eliminating rounding drift.",
+      "One schedule across products: appointments and meetings are proxied to Central so business owners, account managers and consultants reserve the same slots.",
+      "Local reach: region discovery filters by distance from a postcode or location, with a 50-mile radius as the default."
+    ],
+    stack: ["Next.js", "React", "NestJS", "TypeScript", "PostgreSQL", "TypeORM", "TanStack Query", "Zustand", "Tailwind CSS"],
+    demo: "https://247gbsaffiliates.centralhubsolution.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "vemtap-affiliate",
+    featured: true,
+    title: "VEMTAP_AFFILIATE",
+    category: "PRODUCTION_SAAS",
+    tagline: "Field agents map local businesses, move leads through a pipeline and get paid commission without chasing spreadsheets.",
+    problem: "Vemtap's field agents and line managers tracked market mapping, leads and follow-ups in chat. Territories, KYC and commissions were opaque, and duplicate businesses kept entering the pipeline.",
+    description: "I built the affiliate management platform: field activity and market mapping, a lead journey from new to subscribed or lost, duplicate detection and similarity clusters, target and cluster rules, KYC uploads, WhatsApp-assisted sending and an SMS engine with daily caps and blacklist filtering, all scoped by role and line manager.",
+    outcome: "Agents work one pipeline and managers see real conversion data. The system ships 297 endpoints across 47 controllers, 58 Prisma models and 53 test files, and I fixed Postgres pool exhaustion that surfaced under Supabase and Neon connection limits.",
+    metricBadges: [
+      "297 REST Endpoints",
+      "58 Prisma Models",
+      "53 Test Files",
+      "Role-Scoped Pipeline"
+    ],
+    architectureSpecs: [
+      "One journey state machine: NEW, CONTACTED, VISITED, INTERESTED, FOLLOW_UP_REQUIRED, NOT_INTERESTED, SUBSCRIBED, EXPIRED and LOST_CLOSED; an active subscription cancels pending follow-ups.",
+      "Duplicate detection and similarity clustering stop the same business being captured twice; cluster targets and assignments drive daily missions.",
+      "Communication uses shared routes and separate pool clients, with phone trigram indexes and forced connection limits to stop P2024 and EMAXCONNSESSION errors.",
+      "Strict RBAC and IDOR scoping keep non-admin sales reps inside their own leads, with supervisor and line-manager visibility where assigned."
+    ],
+    stack: ["NestJS", "Next.js", "Prisma", "PostgreSQL", "TypeScript", "Supabase", "WhatsApp", "SMS"],
+    demo: "https://affiliate.vemtap.com",
     github: null,
     liveStatus: "PRODUCTION"
   },
@@ -162,44 +253,233 @@ const PROJECTS = [
     featured: true,
     title: "MCOM_MALL",
     category: "PRODUCTION_SAAS",
-    tagline: "Multi-Vendor Marketplace & Seller Loyalty Engine",
+    tagline: "A multi-vendor marketplace where vouchers, gift cards and loyalty points all settle correctly.",
+    problem: "Vendors wanted their own storefronts, but the business wanted one checkout that could accept cash, points, gift cards and campaign vouchers without double-spending a customer's balance.",
+    description: "I built the multi-vendor marketplace API and seller tooling: vendor-scoped catalogs, partnerships, orders, bookings, coupons, gift cards, vouchers and settlement, plus access passes, plan quotas, TakeDeals affiliate workflows and OTP-guarded checkout. Every redemption runs through Central's wallet and rewards, and listings filter by Central Hub geography.",
+    outcome: "One checkout now handles every instrument the ecosystem issues. Atomic deductions and ledger-backed settlement removed the double-spend and stale-reward bugs found when campaigns and checkout were tested end to end, and 823 endpoints across 199 entities are covered by 55 test files.",
     metricBadges: [
-      "580 Endpoints",
-      "Multi-Vendor APIs",
-      "Gift Cards & Vouchers",
-      "High Concurrency"
+      "823 REST Endpoints",
+      "199 DB Entities",
+      "55 Test Files",
+      "MCOM Pay + Wallet"
     ],
-    description: "Designed a multi-vendor marketplace API enabling vendors to list products/services, establish seller partnerships, and run customer loyalty campaigns with custom digital vouchers and gift cards.",
     architectureSpecs: [
-      "Atomic Balance Deductions: High-concurrency coupon, gift-card, and voucher redemption logic.",
-      "Vendor Partitioning: Vendor-scoped catalogs, transaction routing, and settlement ledger.",
-      "PostgreSQL Indexing: High-performance queries across dense product and order tables."
+      "Atomic redemption: row locks plus database transactions keep coupon, gift card, voucher and access-pass use safe under concurrent checkout.",
+      "Vendor isolation: scoped catalogs, order routing and settlement ledgers stop one vendor seeing or touching another's data.",
+      "Reward and payment interoperability: MCOM Pay charges, wallet balances, rewards and access passes line up across Mall, Rewards and Central.",
+      "Delivery you can audit: gift-card and voucher emails queue through Resend with recipient reconciliation and OTP guards; custom images are compressed and stored in Cloudinary.",
+      "Queries that hold up: indexed geo columns (city → borough → high street → local mall) and targeted indexes keep dense product and order tables fast."
     ],
-    stack: ["NestJS", "Next.js", "PostgreSQL", "Redis", "TypeScript", "Tailwind CSS"],
-    demo: "https://mcom-mall.vercel.app/",
+    stack: ["NestJS", "Next.js 16", "PostgreSQL", "TypeORM", "MCOM Pay", "Redis", "Resend", "Tailwind CSS"],
+    demo: "https://mcommall.centralhubsolution.com",
     github: null,
     liveStatus: "PRODUCTION"
   },
   {
-    id: "mcom-reward",
+    id: "fundordonate",
     featured: true,
+    title: "FUNDORDONATE",
+    category: "PRODUCTION_SAAS",
+    tagline: "A UK community funding platform where a donation in one city funds a local high street.",
+    problem: "Local fundraising lived in disconnected forms and spreadsheets. Cities could not show progress, businesses could not run campaigns tied to real places, and donors could not see where the money went.",
+    description: "I built the campaign and contribution backend for a UK city-hub network: the city → area → high street → business hierarchy, campaigns with rewards, founding memberships, contribution tracking, payouts and audit, with consumer and admin surfaces sharing one contract. I also built admin-controlled dashboard navigation access per audience, with a shared catalogue, API guards, preview tokens and Redis invalidation.",
+    outcome: "Campaigns, rewards and memberships run on one auditable ledger across the network, and admins can switch dashboard pages and sections per audience without broken routes. I also hardened reward issuance, reservation, redemption and expiry across FundOrDonate, Mall and Rewards after an end-to-end test exposed cross-platform state drift.",
+    metricBadges: [
+      "229 REST Endpoints",
+      "35 Prisma Models",
+      "4-Level UK Geography",
+      "Dashboard Access Control"
+    ],
+    architectureSpecs: [
+      "Geography as the product: city, borough, high street and local mall are first-class entities, so every campaign and report rolls up correctly.",
+      "Reward correctness across products: fixed the contracts between FundOrDonate, Mall and Rewards so issuances, reservations, redemptions and expiries agree.",
+      "Commercial catalogue: membership plans and access passes carry capability maps, so features unlock per tier without code branches.",
+      "Access control that holds: one shared dashboard catalogue drives navigation, route gates and API guards, with fresh previews and audited rollback.",
+      "Security response: removed an obfuscated payload injected during an upstream sync and replaced local file scanning with validated direct uploads to Cloudinary."
+    ],
+    stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "Cloudinary", "Stripe", "TypeScript"],
+    demo: "https://fundordonate.centralhubsolution.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "247gbs-groups",
+    featured: true,
+    title: "247GBS_GROUPS",
+    category: "PRODUCTION_SAAS",
+    tagline: "Community groups, circles, contacts and chat for local businesses, wired into Central Hub identity and geography.",
+    problem: "Businesses wanted private groups and circles for their contacts, but invitations, membership, location and billing lived in different products. Unknown contacts could not be invited, and every app kept its own idea of the customer.",
+    description: "I built the Groups backend on NestJS, Prisma and Central Hub SSO: guided group hierarchy and setup, group and circle chat, contact invitations that reconcile on sign-up, Central Hub geography (postcode → city → borough → high street → local mall), membership sync and prepaid access passes with a grant ledger.",
+    outcome: "Groups ships with one Central identity, one access model and one chat surface. Access passes provision bundle entitlements at SSO, and 208 endpoints across 29 controllers run on 35 Prisma models.",
+    metricBadges: [
+      "208 REST Endpoints",
+      "35 Prisma Models",
+      "29 Controllers",
+      "Access Pass Grants"
+    ],
+    architectureSpecs: [
+      "Invite-by-email works for contacts who have no account yet; when they sign up, pending invitations and circles are claimed and reconciled.",
+      "Geography is shared with Central Hub, so groups, circles and lists resolve from postcode to city, borough, high street and local mall.",
+      "Prepaid access passes live in an append-only grant ledger; purchases, codes, admin grants and Central bundles stack by expiry.",
+      "Group and circle chat keeps ownership and admin roles explicit, including read-only admin groups and membership sync from Central."
+    ],
+    stack: ["NestJS", "React", "Vite", "Prisma", "PostgreSQL", "TypeScript", "Resend", "Redis"],
+    demo: "https://247gbsgroups.centralhubsolution.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "listank",
+    featured: true,
+    title: "LISTANK",
+    category: "PRODUCTION_SAAS",
+    tagline: "Attendance, workforce management and a scoped public API for NGOs, schools, churches and membership organisations.",
+    problem: "Organisations tracked attendance and shifts on paper or spreadsheets. Each branch needed its own workspace, but a simple sign-in leaked data across departments and locations.",
+    description: "I built Listank end to end: a multi-tenant NestJS 12 and Prisma API with a Next.js 16 web app covering organisations, members, staff roles, departments, locations, schedules, shifts, geofenced device-bound attendance, events, activity reports, subscriptions and a 132-operation scoped integration API with signed webhooks.",
+    outcome: "Every organisation gets an isolated workspace, a self-service subscription checkout and a developer API with 33 scopes, per-credential rate limits and monthly quotas. The repository ships 365 endpoints, 72 Prisma models and 15 test files.",
+    metricBadges: [
+      "365 REST Endpoints",
+      "72 Prisma Models",
+      "132 API Operations",
+      "33 Fine-Grained Scopes"
+    ],
+    architectureSpecs: [
+      "Tenant isolation starts in the auth context and continues through Prisma scoping, role permissions and department/location restrictions on member management.",
+      "Attendance proofs combine geofencing, device binding, time windows and duplicate checks; staff can review corrections and alternative-device proofs.",
+      "The integration API reuses domain services through synthetic principals, so API calls hit the same plan limits, scopes, notifications and webhooks as the UI.",
+      "API keys are stored as SHA-256 hashes, rate limited per credential and cached for 15 seconds; rotation and revocation take effect immediately.",
+      "Signed webhooks use HMAC-SHA256 with a retry queue, delivery logs and five backoff steps from one minute to about two hours."
+    ],
+    stack: ["NestJS", "Next.js 16", "Prisma", "PostgreSQL", "TypeScript", "Tailwind CSS", "JWT", "Turborepo"],
+    demo: "https://listank.qrthrive.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "247gbs-audit",
+    featured: true,
+    title: "247GBS_AUDIT",
+    category: "PRODUCTION_SAAS",
+    tagline: "Turns a business's excess stock and empty capacity into rewards customers can actually claim.",
+    problem: "Businesses join 247GBS with stock they cannot sell and time slots they cannot fill, but the audit that finds that waste lived in questionnaires and spreadsheets. Nobody could show a business what it was wasting or turn it into offers.",
+    description: "I built the audit platform backend and public pre-audit flow: triage questions, sector calculators, audit gating, admin-configurable diagnosis and an MCOM recommendation engine. FundOrDonate reads the audit through signed M2M sharing, and admins manage default triage and audit templates from a gallery.",
+    outcome: "Every business gets a scored audit with recovery estimates and concrete rewards to promote. Pre-audit progress revalidates against the live question bank, and 123 endpoints across 21 controllers are covered by 19 test files.",
+    metricBadges: [
+      "123 REST Endpoints",
+      "21 Controllers",
+      "17 DB Entities",
+      "19 Test Files"
+    ],
+    architectureSpecs: [
+      "Sector calculators turn answers into recovery ranges, so the audit produces pounds and hours instead of a PDF nobody uses.",
+      "Published question banks are versioned; saved pre-audit progress is revalidated against the live set before submission.",
+      "Diagnosis and MCOM recommendations are admin-configurable, with default triage and audit templates managed from an admin gallery.",
+      "Signed service-to-service sharing lets FundOrDonate read pre-audit and audit data without opening a second login."
+    ],
+    stack: ["NestJS", "Next.js", "TypeScript", "PostgreSQL", "TypeORM", "Redis", "Gemini API"],
+    demo: "https://247gbsaudit.centralhubsolution.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "landmaka",
+    featured: true,
+    title: "LANDMAKA",
+    category: "PRODUCTION_SAAS",
+    tagline: "Delivery software built around the part maps get wrong: the last 50 metres.",
+    problem: "Riders lose time circling estates because a pin is not an address. Dispatchers guess stop order, customers miss calls, and merchants cannot prove what happened at the door.",
+    description: "I built a logistics API for merchants: structured location capture (gate, landmark, unit path), route optimisation for 5–12 stops, proof of delivery, customer consent links, scoped partner API keys and webhooks. Riders get a cockpit; merchants keep their existing dispatch system and integrate in three calls.",
+    outcome: "Merchants integrate with three API touchpoints instead of replacing their stack. Every delivery now has a location version, an audit trail and signed proof of delivery, so “the rider said so” becomes evidence.",
+    metricBadges: [
+      "99 REST Endpoints",
+      "19 DB Models",
+      "3-Call Partner Integration",
+      "Signed Proof of Delivery"
+    ],
+    architectureSpecs: [
+      "Addresses that work in the real world: coordinates plus landmark, gate and unit path, versioned so a correction never silently rewrites history.",
+      "Routes, not guesswork: stop optimisation with leg ETAs, constrained by dispatch hubs, corridors and zones.",
+      "Proof, not promises: signed proof of delivery, call-attempt logs and a correction workflow create a complete audit trail.",
+      "Partner-ready security: public vs secret API keys, role guards, consent magic links and a webhook event bus with retries."
+    ],
+    stack: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "TypeScript", "Resend", "Termii", "Vitest"],
+    demo: null,
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "sought",
+    featured: true,
+    title: "SOUGHT",
+    category: "FULL_STACK_SAAS",
+    tagline: "Contract hiring with receipts: every match explains why it was chosen.",
+    problem: "Contract hiring runs on inbound volume. Employers wade through unavailable or over-budget applicants; freelancers apply into a void. Both sides lack the same information: who is actually available and qualified right now.",
+    description: "I built a two-sided talent marketplace where an employer publishes a contract once and gets a ranked shortlist. The matching engine is deterministic and unit-tested, and every score ships with per-dimension reasons and a plain-English summary. Freelancers see ranked opportunities, save or skip, receive offers and manage engagements.",
+    outcome: "Matching is explainable and auditable: every score shows its reasons, payment does not change ranking, and unavailable candidates are filtered before an offer. The MVP covers auth, onboarding, both workspaces, matching, offers, engagements, messaging and notifications, persisted in PostgreSQL and covered by 9 test files.",
+    metricBadges: [
+      "93 REST Endpoints",
+      "23 DB Models",
+      "9 Test Files",
+      "Deterministic Matching"
+    ],
+    architectureSpecs: [
+      "Rules you can defend: required skills, budget, timezone overlap, availability and capacity are scored in a pure module with no framework imports.",
+      "No mystery rankings: every match carries dimension reasons and a one-sentence rationale, and unavailable candidates are filtered before an offer can be sent.",
+      "Two products, one contract: employer and freelancer workspaces share types and state machines, so an offer cannot exist in two states.",
+      "Built to be operated: rate limiting, origin checks, session guards, BullMQ jobs and Redis caching from the first commit."
+    ],
+    stack: ["NestJS", "Next.js", "React", "PostgreSQL", "Prisma", "Redis", "BullMQ", "TypeScript"],
+    demo: null,
+    github: null,
+    liveStatus: "LIVE_APP"
+  },
+  {
+    id: "issueflow",
+    featured: true,
+    title: "ISSUEFLOW",
+    category: "FULL_STACK_SAAS",
+    tagline: "Jira-style issue tracking that a small team can run without an admin.",
+    problem: "Small teams needed sprint boards and client separation, but existing tools were either too heavy or leaked one client's issues into another's workspace.",
+    description: "I built a multi-tenant tracker solo in ~2 weeks: per-project issue numbering, Kanban workflows, comments, Web Push, offline PWA support and a Cmd+K palette. Tenant isolation is enforced at both the database and guard layers.",
+    outcome: "Shipped a working SaaS in two weeks with strict tenant separation and an offline-first client. It is live with source code, and it is the clearest proof of how fast I can take a product from idea to production.",
+    metricBadges: [
+      "Built Solo in ~2 Weeks",
+      "Strict Multi-Tenancy",
+      "Offline PWA + Cmd+K",
+      "Live & Open Source"
+    ],
+    architectureSpecs: [
+      "Strict tenant isolation: row-level tenant guards and database middleware make cross-tenant leakage a blocked path, not a code-review promise.",
+      "Monorepo speed: Turborepo shares types, DTOs and validation between client and API, so a contract change cannot drift.",
+      "Offline first: PWA caching and background sync keep issue management usable on a weak connection."
+    ],
+    stack: ["NestJS", "React", "Vite", "Prisma", "PostgreSQL", "Turborepo", "Tailwind CSS", "PWA"],
+    demo: "https://issuefloww.vercel.app/",
+    github: "https://github.com/azeem-py",
+    liveStatus: "OPEN_SOURCE"
+  },
+  {
+    id: "mcom-reward",
     title: "MCOM_REWARD",
     category: "LOYALTY_FINTECH",
-    tagline: "Customer Loyalty, Points & Multi-Gateway Wallet Platform",
+    tagline: "Loyalty, points and wallet top-ups across Stripe, PayPal and MCOM Pay, with double-spend prevention built in.",
+    problem: "Businesses wanted points, stamps and tiered cashback, but topping up and redeeming from the same wallet invited race conditions and duplicate credits.",
+    description: "I built the loyalty engine and customer wallet: point and stamp campaigns, tiered cashback, spend/visit/action earn methods, reward fulfilment from partners and MCOM Mall, top-ups through Stripe, PayPal and MCOM Pay, and entitlement sync back to Central Hub.",
+    outcome: "Campaigns, rewards and top-ups run on one wallet with distributed locks and transaction isolation. Plan variants control targeting, access passes stack by expiry, and signed webhooks confirm every asynchronous payment before credit.",
     metricBadges: [
-      "334 Endpoints",
-      "Stripe & PayPal",
-      "Points & Stamps Engine",
-      "Tiered Cashback"
+      "515 REST Endpoints",
+      "91 DB Entities",
+      "79 Test Files",
+      "MCOM Pay + Wallet"
     ],
-    description: "Loyalty and rewards platform empowering businesses to run point-based, stamp-based, and tiered cashback campaigns with customer wallet funding via Stripe and PayPal.",
     architectureSpecs: [
-      "Double-Spend Prevention: Distributed Redis locks + DB transaction isolation across redemption and top-up flows.",
-      "Dynamic Campaign Engine: Multi-tier point multipliers, stamp threshold triggers, and expiry automation.",
-      "Signature Verification: Webhook pipelines for asynchronous Stripe and PayPal payment confirmation."
+      "Double-spend prevention: Redis locks plus database transaction isolation across redemption, partner rewards and top-up flows.",
+      "Campaign engine: multi-tier multipliers, stamp thresholds, unlimited rewards and expiry automation without bespoke code per campaign.",
+      "Plan targeting: Standard, Pro and Pro+ variants control which rewards and campaigns each business can configure, with access passes as a fallback entitlement.",
+      "Webhook verification: signed Stripe, PayPal and MCOM Pay events are the only path to a credit; Central membership updates sync in asynchronously."
     ],
     stack: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Stripe", "PayPal", "TypeORM"],
-    demo: "https://mcomloyalty.vercel.app/",
+    demo: "https://mcomreward.centralhubsolution.com",
     github: null,
     liveStatus: "PRODUCTION"
   },
@@ -207,19 +487,22 @@ const PROJECTS = [
     id: "mcom-vcard",
     title: "MCOM_VCARD",
     category: "PRODUCTION_SAAS",
-    tagline: "Digital Business Cards & VCard Template Engine",
+    tagline: "Digital business cards and eCards that stay current after the print run, with QR sharing, templates and scan tracking.",
+    problem: "Printed cards go stale the day someone changes role, and businesses had no way to measure whether a card or QR scan actually led anywhere.",
+    description: "I shipped a digital card and eCard platform with template-driven creation, QR sharing, sectioned content blocks, subcards with family and friend permissions, appointments, public scan tracking and rewards-backed engagement, gated by MCOM SSO and billing.",
+    outcome: "Members update a card once and every shared link stays current; eCards support claim links, counter redemption and expiry; the phase-4 hardening pass added browser E2E, accessibility and route-health tests and removed frontend mocks.",
     metricBadges: [
-      "332 REST Endpoints",
-      "49 Controllers",
-      "63 DB Entities",
-      "MCOM SSO + Webhooks"
+      "649 REST Endpoints",
+      "102 DB Entities",
+      "56 Test Files",
+      "eCards + Appointments"
     ],
-    description: "Shipped a digital business-card and VCard platform for businesses and members, with template-driven card creation, QR sharing, and rewards-backed engagement.",
     architectureSpecs: [
-      "Sectioned Card Engine: Upsertable content blocks and centre controls (share/exchange/redeem toggles) per card.",
-      "Template Lifecycle: Claim, apply, and duplicate flows that preserve saved content and re-map sections across designs.",
-      "Public Tracking: Unauthenticated slug-based view/scan/share counters wired into analytics events.",
-      "Central Billing Gate: MCOM OAuth SSO with HMAC-signed webhooks controlling can_access_vcard."
+      "Sectioned card engine: upsertable content blocks and per-card sharing, exchange and redemption controls.",
+      "Template lifecycle: claim, apply and duplicate without losing saved content across designs.",
+      "Public tracking: unauthenticated slug-based view, scan and share counters wired into analytics events.",
+      "Billing gate: Central SSO with signed webhooks controlling access to paid card features.",
+      "Hardening pass: server-side template eligibility, locked sections, ownership checks, throttled auth and PIN unlock, and transactional redemption."
     ],
     stack: ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Redis", "React", "Vite", "Turborepo"],
     demo: "https://mcomvcard.centralhubsolution.com",
@@ -228,24 +511,27 @@ const PROJECTS = [
   },
   {
     id: "mcom-links",
-    title: "MCOM_LINKS",
+    title: "MCOM_QLINK",
     category: "PRODUCTION_SAAS",
-    tagline: "QR/NFC Rotator Network & High-Street Offer Engine",
+    tagline: "Turns shopfront QR/NFC tags into a rotating local offer network that never shows a blank screen.",
+    problem: "A static QR code sends every customer to the same offer, and when a business pauses billing the customer gets a dead page. Advertisers also wanted local relevance, not national noise.",
+    description: "I built McomQLink as a centralized rotator that gives each scan the next eligible offer, with weighted hyper-local, nearby and national layers, branded fallbacks and billing-gated exposure. I also added plan quotas, campaign galleries, QR codes, analytics and customer accounts.",
+    outcome: "Every scan returns a relevant, live offer. Suspended billing drops an advertiser from rotation immediately, plan allowances cap campaign volume, and admin approval keeps offers out of rotation until they are ready.",
     metricBadges: [
-      "98 REST Endpoints",
-      "31 Controllers",
-      "3-Layer Exposure",
-      "Billing-Gated Rotation"
+      "160 REST Endpoints",
+      "36 Prisma Models",
+      "29 Controllers",
+      "8 Test Files"
     ],
-    description: "Built a centralized QR/NFC rotator that turns physical storefronts into dynamic digital billboards with sequential, never-blank offer delivery.",
     architectureSpecs: [
-      "Atomic Rotator Pointer: Sequential next-offer memory with looping and branded fallback across concurrent scans.",
-      "Weighted 3-Layer Routing: Hyper-local, nearby-expansion, and national layers with probability-based boosts.",
-      "Monetization Guard: Suspended billing instantly drops offers from rotation; admin plan rulebook caps exposure.",
-      "Multi-Portal Tenancy: Admin, agent, and business dashboards with scan/click/claim analytics."
+      "Atomic rotator pointer: sequential next-offer memory with looping and a branded fallback, safe under concurrent scans.",
+      "Weighted 3-layer routing: hyper-local, nearby expansion and national layers with probability boosts.",
+      "Monetization guard: suspended billing instantly removes offers from rotation; plan rules cap campaign creation and exposure.",
+      "Multi-portal tenancy: admin, agent and business dashboards with scan, click and claim analytics.",
+      "Plan controls: per-placement quotas, expired-plan hiding, repurchase prompts and duplicate pricing cleanup."
     ],
     stack: ["NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "React", "Vite", "Turborepo"],
-    demo: "https://mcomlink.centralhubsolution.com",
+    demo: "https://mcomqlink.centralhubsolution.com",
     github: null,
     liveStatus: "PRODUCTION"
   },
@@ -253,19 +539,21 @@ const PROJECTS = [
     id: "mcom-spin",
     title: "MCOM_SPIN",
     category: "LOYALTY_FINTECH",
-    tagline: "Spin-to-Win Gamification & Mall Rewards Platform",
+    tagline: "Spin-to-win campaigns with real prize inventory, wallets and leaderboards for malls and local businesses.",
+    problem: "Gamified promotions are easy to launch and hard to control: prizes run out, codes get reused, and nobody can prove a campaign drove repeat visits.",
+    description: "I engineered a gamified loyalty platform where customers play campaigns, win prizes and redeem them across local businesses, with business, customer and mall-admin portals. I also cleared N+1 queries, removed mocked data and shipped the unified membership and plan layer.",
+    outcome: "Prize inventory, QR/code redemption and expiry-aware wallets are enforced server-side, while leaderboards, referrals and events keep customers coming back. The repository ships 333 endpoints, 99 Prisma models and 41 test files.",
     metricBadges: [
-      "352 REST Endpoints",
-      "69 Controllers",
+      "333 REST Endpoints",
       "99 DB Models",
+      "41 Test Files",
       "Leaderboards & Referrals"
     ],
-    description: "Engineered a gamified loyalty and mall rewards platform where customers play campaigns, win prizes, and redeem rewards across local businesses.",
     architectureSpecs: [
-      "Prize Campaign Engine: Reward inventory with QR/code redemption and expiry-aware customer wallets.",
-      "Multi-Sided Portals: Business, customer, and mall-admin surfaces with RBAC and moderation flows.",
-      "Engagement Loop: Leaderboards, referrals, promotions, events, and notification pipelines.",
-      "Central Payments: MCOM SSO with platform-slug billing activation and webhook-driven access control."
+      "Prize campaign engine: reward inventory with QR/code redemption and expiry-aware customer wallets.",
+      "Multi-sided portals: business, customer and mall-admin surfaces with RBAC and moderation flows.",
+      "Engagement loop: leaderboards, referrals, promotions, events and notification pipelines.",
+      "Central billing: SSO with platform-slug activation and webhook-driven access control."
     ],
     stack: ["NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Next.js", "Tailwind CSS", "Turborepo"],
     demo: "https://mcomspin.centralhubsolution.com",
@@ -274,21 +562,22 @@ const PROJECTS = [
   },
   {
     id: "affiliate-platform",
-    featured: true,
     title: "AFFILIATE_BASE_PRO",
     category: "LOYALTY_FINTECH",
-    tagline: "Multi-Level Affiliate Program & Automated Paystack Payouts",
+    tagline: "Multi-level affiliate payouts with NUBAN KYC and scheduled Paystack batches across 257 endpoints.",
+    problem: "Paying recruiters and their recruiters manually does not scale, and transferring to an unverified Nigerian bank account turns a growth channel into a support queue.",
+    description: "I implemented multi-level commission and recruiter-override logic, live NUBAN verification before a transfer is authorized, and scheduled Paystack batch payouts through BullMQ.",
+    outcome: "Commission is calculated recursively and paid in retryable batches; every recipient is verified first, and a failed batch does not become a duplicate payment.",
     metricBadges: [
-      "257 Endpoints",
+      "257 REST Endpoints",
       "Automated Payouts",
       "KYC Bank Verification",
       "BullMQ Queue"
     ],
-    description: "Implemented multi-level affiliate program with commission and recruiter-override logic, automated Nigerian bank KYC verification (NUBAN), and scheduled Paystack batch transfers.",
     architectureSpecs: [
-      "Hierarchical Overrides: Recursive calculation engine for parent and multi-tier recruiter commissions.",
-      "Asynchronous Payout Pipeline: BullMQ jobs with exponential retry for scheduled Paystack transfer batches.",
-      "Instant KYC Verification: Live NUBAN bank account resolution prior to transfer authorization."
+      "Hierarchical overrides: a recursive calculation engine for parent and multi-tier recruiter commissions.",
+      "Asynchronous payouts: BullMQ jobs with exponential retry for scheduled Paystack transfer batches.",
+      "Instant KYC: live NUBAN resolution before a transfer can be authorized."
     ],
     stack: ["NestJS", "TypeScript", "PostgreSQL", "Paystack API", "BullMQ", "Redis"],
     demo: null,
@@ -299,41 +588,44 @@ const PROJECTS = [
     id: "qr-thrive",
     title: "QR_THRIVE",
     category: "PRODUCTION_SAAS",
-    tagline: "Dynamic QR Engine & Geo-Based Regional Pricing",
+    tagline: "Dynamic QR codes that can change destination, form and price without reprinting a single tag.",
+    problem: "Businesses print QR codes on menus, flyers and shopfronts, then need to change where they point. Reprinting is slow, and one code cannot serve different regions.",
+    description: "I engineered dynamic QR codes with lead-capture form builders and geo-based regional pricing, integrated with Vemtap through signed service-to-service auth.",
+    outcome: "One printed tag can be re-pointed at any time, regional visitors see the right currency and pricing, and redirects are edge-cached to stay fast on a phone scan.",
     metricBadges: [
-      "95 Endpoints",
+      "95 REST Endpoints",
       "HMAC-SHA256 SSO",
       "Dynamic Routing",
       "Geo-Pricing Engine"
     ],
-    description: "Engineered dynamic QR codes that update destinations and use-cases without reprinting physical tags, featuring lead-capture form builders and regional pricing tiers integrated with Vemtap.",
     architectureSpecs: [
-      "Cross-Platform SSO: HMAC-SHA256 service-to-service auth for unified session sharing with Vemtap.",
-      "Geo-IP Routing: Dynamic resolution of regional pricing and custom currency presentation.",
-      "Edge-Cached Redirects: Microsecond redirect routing minimizing latency on physical QR scans."
+      "Cross-platform SSO: HMAC-SHA256 service auth for unified sessions with Vemtap.",
+      "Geo-IP routing: regional pricing and currency resolved at redirect time.",
+      "Edge-cached redirects: microsecond routing keeps physical scans instant."
     ],
     stack: ["NestJS", "PostgreSQL", "Redis", "SSO Architecture", "TypeScript"],
-    demo: null,
+    demo: "https://qrthrive.com",
     github: null,
     liveStatus: "ENTERPRISE_API"
   },
   {
     id: "logos-campus",
-    featured: true,
     title: "LOGOS (CampusConnect)",
     category: "FULL_STACK_SAAS",
-    tagline: "Social Learning Platform & TF-IDF Recommendation System",
+    tagline: "Open-source social learning with TF-IDF recommendations and offline study for students.",
+    problem: "Students drown in study material that is not relevant to their course, and campus communities live across group chats with no memory.",
+    description: "I built a social learning platform for academic communities with quizzes, study communities, TF-IDF content recommendations and PWA offline access.",
+    outcome: "Recommendations match students to material by topic rather than popularity, and Redis caching keeps quiz leaderboards and community feeds instant on a weak campus connection.",
     metricBadges: [
-      "TF-IDF Recommendations",
-      "Communities & Quizzes",
-      "Offline PWA Mode",
-      "Prisma + Redis"
+      "133 REST Endpoints",
+      "30 DB Models",
+      "14 Test Files",
+      "TF-IDF Recommendations"
     ],
-    description: "Social learning platform built for academic institutions and student communities, featuring interactive quizzes, study communities, TF-IDF content recommendations, and PWA offline access.",
     architectureSpecs: [
-      "Recommendation Algorithm: TF-IDF vector similarity matching students to tailored study materials.",
-      "Sub-Millisecond Cache: Redis caching for real-time quiz leaderboards and community feeds.",
-      "Open Source: Built with modern open standards and distributed under permissive licensing."
+      "Recommendation algorithm: TF-IDF vector similarity matches students to tailored study material.",
+      "Sub-millisecond cache: Redis keeps real-time quiz leaderboards and community feeds fast.",
+      "Open source: built on modern open standards under a permissive licence."
     ],
     stack: ["NestJS", "React", "Prisma", "PostgreSQL", "Redis", "PWA"],
     demo: "https://logos.devazeem.cv/feed",
@@ -344,17 +636,19 @@ const PROJECTS = [
     id: "woomanager",
     title: "WOOMANAGER",
     category: "CONTRACT_WORKS",
-    tagline: "Custom WooCommerce ERP Backend & React Query Dashboard",
+    tagline: "ERP sync that cut stockout mismatches by 95% for a WooCommerce retailer.",
+    problem: "The retailer's storefront and internal inventory disagreed constantly, so staff sold stock that was not there and re-keyed orders by hand.",
+    description: "I led backend architecture for a unified WooCommerce dashboard: ERP synchronization for 10,000+ catalog items, normalized API payloads and typed React Query hooks for every endpoint.",
+    outcome: "Inventory stopped drifting between systems, stockout mismatches fell by 95%, and the dashboard loads 40% faster on clean, predictable payloads.",
     metricBadges: [
-      "WooCommerce REST API",
+      "10,000+ Items Synced",
+      "95% Fewer Stockouts",
       "React Query Hooks",
-      "NestJS Architecture",
       "Client Delivered"
     ],
-    description: "Led backend architecture for a unified WooCommerce dashboard; integrated WooCommerce APIs and custom business logic via NestJS with React Query hooks for every endpoint.",
     architectureSpecs: [
-      "API Normalization: Transformed WooCommerce REST responses into optimized, clean client payloads.",
-      "Optimistic UI Updates: React Query mutation hooks with instant local state reflection."
+      "API normalization: transformed WooCommerce responses into clean, predictable client payloads.",
+      "Optimistic UI: React Query mutations reflect changes instantly and reconcile when the server confirms."
     ],
     stack: ["NestJS", "React", "TanStack Query", "WooCommerce API", "TypeScript"],
     demo: null,
@@ -362,41 +656,220 @@ const PROJECTS = [
     liveStatus: "CLIENT_DELIVERED"
   },
   {
-    id: "issueflow",
-    featured: true,
-    title: "ISSUEFLOW",
-    category: "FULL_STACK_SAAS",
-    tagline: "Multi-Tenant Issue Tracker & Agile Sprint Manager",
+    id: "247gbs-rewards-console",
+    title: "247GBS_REWARDS_CONSOLE",
+    category: "PRODUCTION_SAAS",
+    tagline: "A super-admin control room that shows one customer across every campaign they touch.",
+    problem: "Rewards operators were reading five dashboards to answer one question: is this person a real repeat customer, and are they being paid correctly?",
+    description: "I built the super-admin backend and dashboard: cross-campaign customer identity, real KPI deltas, entity search, keyboard shortcuts and hardened admin endpoints over the rewards platform.",
+    outcome: "Operators can see one person across campaigns, spot duplicates and follow the money without exports. Admin endpoints are hardened, and the console shares Central SSO instead of a second password.",
     metricBadges: [
-      "Strict Multi-Tenancy",
-      "Turborepo Monorepo",
-      "Offline PWA + Cmd+K",
-      "Built Solo in ~2 Weeks"
+      "106 REST Endpoints",
+      "23 DB Entities",
+      "25 Test Files",
+      "Central Hub SSO"
     ],
-    description: "Jira-style full-stack issue tracker with dual-layer tenant isolation (DB schema + NestJS guards), per-project auto-numbering, interactive Kanban workflows, Web Push notifications, offline PWA support, and global Cmd+K palette.",
     architectureSpecs: [
-      "Strict Tenant Isolation: Row-level tenant guards and database middleware preventing cross-tenant leakage.",
-      "Monorepo Speed: Turborepo sharing types, DTOs, and validation schemas between client and API.",
-      "Offline First: PWA caching and background sync for lightning-fast issue management."
+      "One customer, many campaigns: identity resolution merges repeated customers without losing per-campaign history.",
+      "KPIs with context: deltas are computed against real prior periods, not hard-coded arrows.",
+      "Operational speed: entity search, shortcuts and full data tables replace manual exports."
     ],
-    stack: ["NestJS", "React", "Vite", "Prisma", "PostgreSQL", "Turborepo", "Tailwind CSS", "PWA"],
-    demo: "https://issuefloww.vercel.app/",
-    github: "https://github.com/azeem-py",
-    liveStatus: "LIVE_APP"
+    stack: ["NestJS", "React", "Vite", "PostgreSQL", "TypeORM", "Tailwind CSS"],
+    demo: "https://247gbsrewards.centralhubsolution.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "selogs",
+    title: "SELOGS",
+    category: "PRODUCTION_SAAS",
+    tagline: "A multi-tenant vehicle entry and security log for gates, devices and guard shifts.",
+    problem: "Security teams at gated sites log vehicle entries on paper or spreadsheets. Branches, guards and devices need separate access, and nobody can see which vehicles are still on site.",
+    description: "I built the full-stack platform: a NestJS and Prisma API with a React PWA covering organisations, branches, gates, devices, entry check-in and check-out, active vehicles, staff shifts, notifications, analytics, plans, Paystack billing and webhooks.",
+    outcome: "Security teams see active vehicles and entry history in real time, with tenant isolation and role-scoped staff access. The system ships 84 endpoints, 15 Prisma models and 17 test files.",
+    metricBadges: [
+      "84 REST Endpoints",
+      "15 Prisma Models",
+      "17 Test Files",
+      "PWA + Paystack Billing"
+    ],
+    architectureSpecs: [
+      "Gate and device registry: each branch assigns devices and gates without mixing tenants.",
+      "Shift-aware staff access: check-in, check-out and active vehicle views follow the staff role and branch.",
+      "Billing in the same system: plans, subscriptions, invoices, add-ons and Paystack webhooks run beside the entry log.",
+      "PWA client: guards can use the app on a phone or tablet and keep working through a flaky connection."
+    ],
+    stack: ["NestJS", "React", "Vite", "Prisma", "PostgreSQL", "Paystack", "Socket.io", "PWA"],
+    demo: "https://se.qrthrive.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "vemtap-fos",
+    title: "VEMTAP_FOS",
+    category: "PRODUCTION_SAAS",
+    tagline: "The financial planning workspace inside Vemtap: budgets, expenses, P&L, cashflow and transfers.",
+    problem: "Business owners were keeping budgets, expenses and cashflow in spreadsheets beside the Vemtap tools they already used. Planning data did not match the live business data.",
+    description: "I built the planning, profile, records and transfers modules for Vemtap FOS and connected them to the Vemtap API, with a hardened Vite API proxy and tests.",
+    outcome: "Owners can plan budgets, track expenses, watch P&L and cashflow and move transfers beside their Vemtap login instead of keeping a second spreadsheet.",
+    metricBadges: [
+      "Planning & Budgets",
+      "P&L + Cashflow",
+      "Expenses & Transfers",
+      "Live on Vemtap"
+    ],
+    architectureSpecs: [
+      "Planning and goals views share one API client with the rest of Vemtap FOS.",
+      "Records, profile and transfer screens use typed DTOs and consistent error states.",
+      "Vite dev and production proxies forward API calls without exposing backend secrets.",
+      "Tests cover the API proxy and core formatters before deploy."
+    ],
+    stack: ["React", "Vite", "TypeScript", "Vemtap API", "Tailwind CSS"],
+    demo: "https://fos.vemtap.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "harvite",
+    title: "HARVITE",
+    category: "FULL_STACK_SAAS",
+    tagline: "Membership, events and community management for churches, ministries and NGOs.",
+    problem: "Community organisations ran invites, forms, branches, payments and follow-up across separate tools. The platform owner also needed one place to manage tenants, billing and content.",
+    description: "I built full-stack modules for Harvite (formerly Vangly): organisations, branches, workers, invites, forms, domains, wallets, payments and a super-admin console, with httpOnly cookie auth, Paystack integration, SEO landing pages and PWA support.",
+    outcome: "Organisations get one dashboard for their people, events and payments, and the platform owner can manage tenants, white-label settings and billing from the super-admin console.",
+    metricBadges: [
+      "Super-Admin Console",
+      "httpOnly Cookie Auth",
+      "Paystack Billing",
+      "PWA Support"
+    ],
+    architectureSpecs: [
+      "Multi-tenant workspace: organisations own their branches, workers, forms and responses.",
+      "Super-admin operations: organisations, subscriptions, wallet, white-label settings, content and audit logs in one console.",
+      "Secure sessions: httpOnly cookie auth with cross-subdomain cookie settings for production.",
+      "Payments and forms: Paystack checkout, form builders, responses and public landing pages per organisation."
+    ],
+    stack: ["Next.js 16", "React", "Paystack", "PWA", "TypeScript", "Tailwind CSS"],
+    demo: "https://ev.qrthrive.com",
+    github: null,
+    liveStatus: "PRODUCTION"
+  },
+  {
+    id: "ourloop",
+    title: "OURLOOP",
+    category: "FULL_STACK_SAAS",
+    tagline: "A private space for couples: chat, shared memories, a diary and small games.",
+    problem: "Couples split photos, notes and chat across messaging apps that were not built for two. Shared memories and little daily rituals end up buried in camera rolls.",
+    description: "I built a Next.js 16 and Prisma/Supabase PWA with real-time chat, voice notes, media capture from the camera, a shared diary, memories, reactions, reply threading, mini-games (Couple Wordle, Who's Most Likely, Connect Four and Tic-Tac-Toe), Google OAuth with CSRF protection and Web Push notifications.",
+    outcome: "Both partners share one timeline, one chat and one diary from phone or desktop. It supports older mobile devices (iOS 12+) and stays usable offline as a PWA across 10 Prisma models.",
+    metricBadges: [
+      "Real-Time Chat + Voice",
+      "PWA + Web Push",
+      "10 Prisma Models",
+      "Google OAuth + CSRF"
+    ],
+    architectureSpecs: [
+      "Private by default: couple pairing gates every memory, diary entry, message and game session.",
+      "Chat that feels instant: optimistic UI for text, media and voice notes, with reply threading and reactions.",
+      "Shared rituals: daily diary, memories, On This Day cards, countdowns and turn-based mini-games.",
+      "Built for real phones: PWA install, push notifications and an iOS 12+ friendly bundle."
+    ],
+    stack: ["Next.js 16", "React", "Prisma", "PostgreSQL", "Supabase", "Web Push", "Google OAuth", "Tailwind CSS"],
+    demo: null,
+    github: null,
+    liveStatus: "PERSONAL_PROJECT"
+  },
+  {
+    id: "bytelog",
+    title: "BYTELOG",
+    category: "BACKEND_&_SYSTEMS",
+    tagline: "Privacy-first computer usage analytics in Rust that keeps every metric on your machine.",
+    problem: "Low-level monitors show a snapshot and cloud trackers upload everything. Neither answers what you actually worked on this week without giving up privacy.",
+    description: "I built a native Rust daemon, CLI and TUI on SQLite: cross-platform collectors for CPU, memory, disk, network, battery, thermals and GPU, active-window and typing analytics with privacy-preserving buckets, session and project extraction, tiered rollups, heatmaps and a terminal dashboard.",
+    outcome: "All data stays in a local SQLite database, with bounded threads and channels instead of an async runtime, busy-timeout pragmas to avoid SQLITE_BUSY, and exports for further analysis.",
+    metricBadges: [
+      "Rust + SQLite",
+      "Daemon + CLI + TUI",
+      "Cross-Platform Collectors",
+      "Local-Only Storage"
+    ],
+    architectureSpecs: [
+      "Collector threads sample telemetry on fixed ticks and send metrics over bounded channels.",
+      "Active-window hooks feed project extraction and typing analytics without storing raw keystrokes.",
+      "Tiered storage rolls raw samples into minute and hour tables to keep SQLite small.",
+      "CLI handlers and a TUI expose stats, heatmaps, records, benchmarks and exports."
+    ],
+    stack: ["Rust", "SQLite", "Ratatui", "Windows / macOS / Linux", "CLI / TUI"],
+    demo: null,
+    github: null,
+    liveStatus: "OPEN_SOURCE"
+  },
+  {
+    id: "loan-sim",
+    title: "LOAN_SIM",
+    category: "BACKEND_&_SYSTEMS",
+    tagline: "A simulated Nigerian lending backend with double-entry money and fake rails.",
+    problem: "Lending products fail on money invariants: double disbursement, misallocated payments and webhook replays. Testing those paths against real banks is slow and expensive.",
+    description: "I built a modular monolith on Bun, Hono and Prisma/SQLite: auth, customers, KYC, risk engines, loan products, applications with a state machine, loans, payments, a double-entry ledger, collections, reports, admin, HMAC webhooks with idempotency and fake providers behind interfaces.",
+    outcome: "Runs locally with 29 Prisma models and 36 unit, integration and failure tests covering ledger invariants, idempotency, reversals and collections.",
+    metricBadges: [
+      "29 Prisma Models",
+      "36 Unit & E2E Tests",
+      "Double-Entry Ledger",
+      "HMAC Idempotent Webhooks"
+    ],
+    architectureSpecs: [
+      "Modular monolith: routes call services, services own business rules, Prisma handles persistence.",
+      "Fake providers behind interfaces: KYC, bank, payment gateway, queue and cache can be swapped for real clients.",
+      "Money invariants: double-entry ledger postings, payment allocation and reversal paths keep balances consistent.",
+      "Safe retries: unique provider references, event IDs and idempotency keys stop duplicate disbursements."
+    ],
+    stack: ["Bun", "Hono", "Prisma", "SQLite", "TypeScript", "Zod"],
+    demo: null,
+    github: null,
+    liveStatus: "SIMULATION_POC"
+  },
+  {
+    id: "aboi-ngo",
+    title: "ABOI_NGO",
+    category: "CONTRACT_WORKS",
+    tagline: "Multilingual website for a Beninese NGO, with donations, Waqf endowment and a full CMS.",
+    problem: "The NGO's public site needed to work in English, French and Arabic and let non-technical staff publish news, media and donation appeals without a developer.",
+    description: "I built a Next.js 16 and Prisma site with three-language i18n, donation and Waqf endowment flows, beneficiary stories, a blog CMS, a WordPress-style media library, page analytics, Google Maps and SEO metadata with JSON-LD, sitemap and robots.",
+    outcome: "Staff publish updates in three languages and track visits and donations from one admin, with structured data and metadata wired for search.",
+    metricBadges: [
+      "EN / FR / AR i18n",
+      "Blog + Media CMS",
+      "Donation & Waqf Flows",
+      "Analytics + JSON-LD"
+    ],
+    architectureSpecs: [
+      "Three locales (English, French, Arabic) share one page tree and content model.",
+      "Admin CMS: blog posts, media library, site settings, contacts and donation records.",
+      "Donation stack: amount presets, donor details, confirmation flow and Waqf endowment section.",
+      "Search and sharing: localized metadata, JSON-LD, sitemap, robots and visit tracking."
+    ],
+    stack: ["Next.js 16", "React", "Prisma", "PostgreSQL", "next-intl", "TypeScript"],
+    demo: null,
+    github: null,
+    liveStatus: "CLIENT_DELIVERED"
   }
 ];
 
 const SYSTEM_LOGS = [
-  { id: 1, timestamp: "2026-08-30 12:00", level: "SUCCESS", message: "9+ production APIs shipped — loyalty, marketplace, gamification & payouts." },
-  { id: 2, timestamp: "2024-11-20 14:10", level: "SUCCESS", message: "Vemtap flagship: QR/NFC engagement + offline POS in production." },
-  { id: 3, timestamp: "2024-10-15 09:35", level: "INFO", message: "HMAC-SHA256 SSO + multi-tenant isolation adopted as core standard." },
-  { id: 4, timestamp: "2024-09-28 18:22", level: "SUCCESS", message: "Zero payment double-spends via idempotency + Redis locks." },
-  { id: 5, timestamp: "2024-08-10 11:05", level: "INFO", message: "IssueFlow: solo-built multi-tenant tracker — live with source code." }
+  { id: 1, timestamp: "2026-12-24", level: "SUCCESS", message: "MCOM Rewards/Mall: reward redemption, earn methods, gift cards, vouchers and OTP-guarded checkout live." },
+  { id: 2, timestamp: "2026-12-23", level: "SUCCESS", message: "Listank: multi-tenant attendance platform with 365 endpoints, 72 models and a 132-operation scoped API." },
+  { id: 3, timestamp: "2026-12-22", level: "SUCCESS", message: "Central Hub: MCOM Pay double-entry ledger, local affiliate offers, meetings and membership sync live." },
+  { id: 4, timestamp: "2026-12-18", level: "SUCCESS", message: "Dashboard access control shipped across FundOrDonate, Groups, Mall, VCard and Rewards." },
+  { id: 5, timestamp: "2026-12-01", level: "INFO", message: "247GBS Groups access passes and Central Hub bundle grants live at SSO." },
+  { id: 6, timestamp: "2026-11-25", level: "SUCCESS", message: "247GBS Audit: diagnosis and MCOM recommendation engine; signed M2M sharing with FundOrDonate." },
+  { id: 7, timestamp: "2026-11-18", level: "INFO", message: "IssueFlow redesign and workspace hardening shipped." },
+  { id: 8, timestamp: "2026-10-24", level: "SUCCESS", message: "Sought MVP: deterministic matching where every score explains itself." }
 ];
 
 const GEAR = {
-  stack: ["NestJS", "TypeScript", "PostgreSQL (PostGIS)", "Prisma / TypeORM", "Redis", "Docker"],
-  architecture: ["Multi-Tenant Isolation", "HMAC SSO", "BullMQ Queues", "Idempotent Payments", "REST & Swagger"]
+  stack: ["NestJS", "TypeScript", "PostgreSQL (PostGIS)", "Prisma / TypeORM", "Redis", "MCOM Pay / Stripe / PayPal", "Docker"],
+  architecture: ["Multi-Tenant Isolation", "OAuth2 SSO + Signed Tokens", "Double-Entry Ledgers", "Escrow & Idempotent Payouts", "Explainable Matching", "PostGIS & Route Optimisation", "Dashboard Access Control"]
 };
 
 // --- Utilities & Hooks ---
@@ -431,8 +904,11 @@ const callGemini = async (userQuery) => {
 
   const systemPrompt = `
     You are the AI interface for Azeem Sanusi's portfolio.
-    Persona: Precise, highly technical, terminal/cyberpunk backend engineer assistant.
-    Profile: Azeem Sanusi, Backend & Distributed Systems Engineer (NestJS, TypeScript, PostgreSQL, PostGIS, Redis). Shipped 9+ production APIs, 2800+ endpoints. Synergify Lead Backend Developer.
+    Persona: Direct, practical backend engineer who explains business problems before technology.
+    Profile: Azeem Sanusi, Backend & Platform Engineer (NestJS, TypeScript, PostgreSQL, PostGIS, Redis). 16 Synergify products, 6,000+ endpoints, 2,500+ commits. Lead Backend Developer at Synergify.
+    Flagship work: MCOM Central (identity, wallet and billing hub for nine products, plus an escrow-backed affiliate task marketplace), Vemtap (QR/NFC engagement + offline POS), 247GBS Affiliates, MCOM commerce and loyalty suite, 247GBS Audit, 247GBS Groups, Listank, Vemtap Affiliate, FundOrDonate.
+    Independent work: Landmaka (delivery logistics), Sought (explainable hiring marketplace), IssueFlow (multi-tenant tracker), Logos, OurLoop, ByteLog.
+    Strength: takes an undefined operational problem and owns it from schema design to production support. Cares about idempotency, permissions and audit trails.
     Resume: Downloadable directly on page.
     Contact: ${CONFIG.email} | WhatsApp: ${CONFIG.phone}.
   `;
@@ -458,18 +934,18 @@ const callGemini = async (userQuery) => {
       if (i === delays.length) {
         const q = userQuery.toLowerCase();
         if (q.includes("resume") || q.includes("cv") || q.includes("download")) {
-          return `Azeem's resume is available for 1-click download via the DOWNLOAD_CV button on this portfolio, or at /Azeem_Sanusi_resume.pdf.`;
+          return `Azeem's resume can be opened in a new tab with VIEW_CV or downloaded with DOWNLOAD_CV, or opened directly at /Azeem_Sanusi_resume.pdf.`;
         }
-        if (q.includes("vemtap") || q.includes("synergify") || q.includes("experience")) {
-          return `At Synergify, Azeem lead-architected Vemtap (813 endpoints, 106 controllers, 148 entities), McomMall (580 endpoints), McomReward (334 endpoints), McomVcard (332 endpoints), McomLinks rotator (98 endpoints), and McomSpin gamification (352 endpoints) on NestJS + PostgreSQL + Redis.`;
+        if (q.includes("vemtap") || q.includes("synergify") || q.includes("experience") || q.includes("central")) {
+          return `At Synergify, Azeem leads the backend for the MCOM ecosystem and 247GBS product line: Central Hub (639 endpoints, 144 Prisma models) provides one identity, a double-entry GBP wallet, billing and a signed partner API for nine products. He shipped Vemtap (1,326 endpoints, 251 test files), the commerce suite (Mall 823, Rewards 515, Spin 333, VCard 649, Links 160), 247GBS Affiliates (139), 247GBS Audit (123), Groups (208), Listank (365) and the Vemtap Affiliate System (297).`;
         }
-        if (q.includes("issueflow") || q.includes("project") || q.includes("logos")) {
-          return `Azeem built IssueFlow (issuefloww.vercel.app - multi-tenant issue tracker) and Logos (logos.devazeem.cv/feed - open source social learning platform).`;
+        if (q.includes("landmaka") || q.includes("sought") || q.includes("issueflow") || q.includes("project") || q.includes("logo") || q.includes("ourloop") || q.includes("bytelog")) {
+          return `Azeem's independent products include Landmaka (delivery logistics with proof of delivery and a 3-call partner API), Sought (a hiring marketplace where every match explains itself), FundOrDonate (UK community funding with rewards), IssueFlow (a multi-tenant tracker built solo in two weeks), Logos (social learning with TF-IDF recommendations), OurLoop (couple app with chat, voice notes, memories and games), ByteLog (local-first Rust analytics) and Loan Sim (simulated lending backend). Live links are on the project cards.`;
         }
         if (q.includes("contact") || q.includes("hire") || q.includes("email")) {
-          return `Reach Azeem directly at ${CONFIG.email} or WhatsApp at ${CONFIG.phone}. Open for backend and distributed systems roles.`;
+          return `Reach Azeem directly at ${CONFIG.email} or WhatsApp at ${CONFIG.phone}. Open to backend, platform and payments roles.`;
         }
-        return `SYSTEM_ONLINE: Azeem Sanusi is a Lead Backend Engineer (NestJS / TypeScript / PostgreSQL) with 9+ production APIs & 2,800+ endpoints shipped.`;
+        return `SYSTEM_ONLINE: Azeem Sanusi is a Backend & Platform Engineer (NestJS / TypeScript / PostgreSQL) with 16 Synergify products and 6,000+ endpoints shipped. He owns problems end to end: schema, contracts, money movement and production support.`;
       }
       await new Promise(r => setTimeout(r, delays[i]));
     }
@@ -735,40 +1211,78 @@ const ThemeToggle = ({ isDark, toggle }) => (
   </button>
 );
 
-const DownloadCvButton = ({ variant = "default", className = "" }) => {
+const downloadResumePdf = () => {
+  const link = document.createElement("a");
+  link.href = CONFIG.resumeUrl;
+  link.download = "Azeem_Sanusi_resume.pdf";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+};
+
+const CvActionButtons = ({ variant = "default", className = "" }) => {
   if (variant === "compact") {
     return (
-      <a
-        href={CONFIG.resumeUrl}
-        download="Azeem_Sanusi_resume.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 rounded-lg font-mono text-xs font-semibold transition-all active:scale-95 group ${className}`}
-      >
-        <FileText size={13} className="text-emerald-600 dark:text-emerald-400" />
-        <span>DOWNLOAD_CV.PDF</span>
-        <Download size={12} className="group-hover:translate-y-0.5 transition-transform" />
-      </a>
+      <div className={`flex flex-wrap items-center justify-center gap-1.5 ${className}`}>
+        <a
+          href={CONFIG.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-lg font-mono text-xs font-semibold transition-all active:scale-95"
+          title="Open resume in a new tab"
+        >
+          <ExternalLink size={12} />
+          <span>VIEW_CV.PDF</span>
+        </a>
+        <a
+          href={CONFIG.resumeUrl}
+          download="Azeem_Sanusi_resume.pdf"
+          className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 rounded-lg font-mono text-xs font-semibold transition-all active:scale-95 group"
+          title="Download resume"
+        >
+          <FileText size={13} className="text-emerald-600 dark:text-emerald-400" />
+          <span>DOWNLOAD_CV.PDF</span>
+          <Download size={12} className="group-hover:translate-y-0.5 transition-transform" />
+        </a>
+      </div>
     );
   }
 
   return (
-    <a
-      href={CONFIG.resumeUrl}
-      download="Azeem_Sanusi_resume.pdf"
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`relative inline-flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 hover:bg-emerald-600 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 font-mono text-xs font-bold rounded-xl shadow-md transition-all active:scale-[0.98] border border-zinc-800 dark:border-zinc-200 group ${className}`}
-    >
-      <div className="flex items-center gap-2.5">
-        <FileText size={15} />
-        <span>DOWNLOAD_CV [PDF]</span>
-      </div>
-      <div className="flex items-center gap-1.5 opacity-80 group-hover:opacity-100">
-        <span className="text-[10px] uppercase opacity-70 tracking-wider hidden xs:inline">RESUME</span>
-        <Download size={13} className="group-hover:translate-y-0.5 transition-transform" />
-      </div>
-    </a>
+    <div className={`flex flex-col sm:flex-row gap-2.5 ${className}`}>
+      <a
+        href={CONFIG.resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative flex-1 inline-flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 font-mono text-xs font-bold rounded-xl shadow-sm transition-all active:scale-[0.98] border border-zinc-200 dark:border-zinc-800 group"
+        title="Open resume in a new tab"
+      >
+        <div className="flex items-center gap-2.5">
+          <FileText size={15} className="text-emerald-600 dark:text-emerald-400" />
+          <span>VIEW_CV [PDF]</span>
+        </div>
+        <div className="flex items-center gap-1.5 opacity-80 group-hover:opacity-100">
+          <span className="text-[10px] uppercase opacity-70 tracking-wider hidden xs:inline">OPEN_IN_TAB</span>
+          <ExternalLink size={13} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+        </div>
+      </a>
+
+      <a
+        href={CONFIG.resumeUrl}
+        download="Azeem_Sanusi_resume.pdf"
+        className="relative flex-1 inline-flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 hover:bg-emerald-600 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 font-mono text-xs font-bold rounded-xl shadow-md transition-all active:scale-[0.98] border border-zinc-800 dark:border-zinc-200 group"
+        title="Download resume"
+      >
+        <div className="flex items-center gap-2.5">
+          <Download size={15} />
+          <span>DOWNLOAD_CV [PDF]</span>
+        </div>
+        <div className="flex items-center gap-1.5 opacity-80 group-hover:opacity-100">
+          <span className="text-[10px] uppercase opacity-70 tracking-wider hidden xs:inline">RESUME</span>
+          <Download size={13} className="group-hover:translate-y-0.5 transition-transform" />
+        </div>
+      </a>
+    </div>
   );
 };
 
@@ -830,6 +1344,18 @@ const ProjectItem = ({ project }) => {
         {project.tagline}
       </p>
 
+      {/* The problem */}
+      {project.problem && (
+        <div className="mb-3.5 rounded-r-lg border-l-2 border-amber-500/70 bg-amber-500/5 py-2 pl-3 pr-2">
+          <div className="text-[9px] sm:text-[10px] font-mono font-bold tracking-wider text-amber-700 dark:text-amber-500 uppercase mb-1">
+            THE_PROBLEM
+          </div>
+          <p className="text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            {project.problem}
+          </p>
+        </div>
+      )}
+
       {/* Metrics — capped at 3 for glanceability, rest live in CV */}
       {project.metricBadges && (
         <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3.5">
@@ -844,10 +1370,30 @@ const ProjectItem = ({ project }) => {
         </div>
       )}
 
-      {/* Description */}
-      <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-3.5 font-light">
-        {project.description}
-      </p>
+      {/* What I built */}
+      {project.description && (
+        <>
+          <div className="text-[9px] sm:text-[10px] font-mono font-bold tracking-wider text-zinc-500 dark:text-zinc-400 uppercase mb-1">
+            WHAT_I_BUILT
+          </div>
+          <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-3 font-light">
+            {project.description}
+          </p>
+        </>
+      )}
+
+      {/* Outcome */}
+      {project.outcome && (
+        <div className="flex items-start gap-2 mb-3.5">
+          <span className="text-emerald-500 font-bold shrink-0">↳</span>
+          <p className="text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            <span className="font-mono text-[9px] sm:text-[10px] font-bold tracking-wider text-emerald-600 dark:text-emerald-400 uppercase mr-1.5">
+              OUTCOME:
+            </span>
+            {project.outcome}
+          </p>
+        </div>
+      )}
 
       {/* System Specs Expandable */}
       {project.architectureSpecs && (
@@ -856,7 +1402,7 @@ const ProjectItem = ({ project }) => {
             onClick={() => setIsExpanded(!isExpanded)}
             className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors py-1.5 px-2 -ml-2 rounded-lg hover:bg-emerald-500/5"
           >
-            <span>{isExpanded ? "[-] HIDE_SYSTEM_SPECS" : "[+] EXPAND_SPECS & ARCHITECTURE"}</span>
+            <span>{isExpanded ? "[-] HIDE_SYSTEM_SPECS" : "[+] HOW_I_SOLVED_IT"}</span>
             <ChevronDown size={14} className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
           </button>
 
@@ -872,7 +1418,7 @@ const ProjectItem = ({ project }) => {
                 <div className="p-3 sm:p-4 rounded-xl bg-zinc-200/50 dark:bg-zinc-950/60 border border-zinc-300/80 dark:border-zinc-800 space-y-2 font-mono text-[11px] sm:text-xs text-zinc-700 dark:text-zinc-300">
                   <div className="text-[9px] sm:text-[10px] uppercase font-bold text-emerald-600 dark:text-emerald-400 tracking-wider mb-1 flex items-center gap-1.5">
                     <ShieldCheck size={12} />
-                    <span>BACKEND_SPECIFICATIONS:</span>
+                    <span>SOLUTION_&_ARCHITECTURE:</span>
                   </div>
                   {project.architectureSpecs.map((spec, i) => (
                     <div key={i} className="flex items-start gap-2 leading-relaxed">
@@ -988,7 +1534,8 @@ const CommandPalette = ({ isOpen, onClose, isDark, toggleTheme, onOpenGame, onFi
   if (!isOpen) return null;
 
   const commands = [
-    { id: 'cv', label: '> Download CV / Resume [PDF]', action: () => { window.open(CONFIG.resumeUrl); }, icon: Download },
+    { id: 'view-cv', label: '> View CV / Resume [PDF]', action: () => { window.open(CONFIG.resumeUrl, '_blank', 'noopener,noreferrer'); }, icon: ExternalLink },
+    { id: 'download-cv', label: '> Download CV / Resume [PDF]', action: downloadResumePdf, icon: Download },
     { id: 'projects', label: '> Filter: Production SaaS APIs', action: () => onFilterProjects('PRODUCTION_SAAS'), icon: Server },
     { id: 'fullstack', label: '> Filter: Full-Stack & Apps', action: () => onFilterProjects('FULL_STACK_SAAS'), icon: Code2 },
     { id: 'theme', label: '> Toggle Dark/Light Theme', action: toggleTheme, icon: isDark ? Sun : Moon },
@@ -1042,7 +1589,7 @@ const CommandPalette = ({ isOpen, onClose, isDark, toggleTheme, onOpenGame, onFi
 const NeuralUplink = () => {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState([
-    { role: 'system', text: 'NEURAL_UPLINK ESTABLISHED. ASK ABOUT 2,800+ REST ENDPOINTS, SYNERGIFY ARCHITECTURE, OR CV DOWNLOAD.' }
+    { role: 'system', text: 'NEURAL_UPLINK ESTABLISHED. ASK ABOUT THE MCOM ECOSYSTEM, PAYMENTS, LANDMAKA, SOUGHT, LISTANK, OR DOWNLOAD MY CV.' }
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef(null);
@@ -1099,7 +1646,7 @@ const NeuralUplink = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-            placeholder="Ask about endpoints, Vemtap, IssueFlow..."
+            placeholder="Ask about Central Hub, Listank, payments, Landmaka..."
             className="bg-transparent flex-1 focus:outline-none text-zinc-800 dark:text-zinc-200 placeholder-zinc-400 dark:placeholder-zinc-600 text-xs font-mono min-w-0"
             disabled={isLoading}
           />
@@ -1219,6 +1766,7 @@ const App = () => {
     { id: "PRODUCTION_SAAS", label: "PRODUCTION_SAAS" },
     { id: "LOYALTY_FINTECH", label: "LOYALTY_&_FINTECH" },
     { id: "FULL_STACK_SAAS", label: "FULL_STACK" },
+    { id: "BACKEND_&_SYSTEMS", label: "BACKEND_&_SYSTEMS" },
     { id: "CONTRACT_WORKS", label: "CONTRACT_WORKS" }
   ];
 
@@ -1357,7 +1905,7 @@ const App = () => {
 
             {/* CTAs */}
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <DownloadCvButton className="flex-1" />
+              <CvActionButtons className="flex-1" />
               <a
                 href="#projects-section"
                 className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-mono font-bold border border-zinc-200 dark:border-zinc-800 transition-colors active:scale-[0.98]"
@@ -1394,12 +1942,12 @@ const App = () => {
             variants={staggerContainer}
             className="mb-20 sm:mb-24"
           >
-            <SectionHeader title={showArchive ? "ALL_SYSTEMS_&_ARCHIVE" : "FEATURED_SYSTEMS"} count={showArchive ? `${featuredVisible.length + archiveVisible.length}_LOADED` : "6_FEATURED"} />
+            <SectionHeader title={showArchive ? "ALL_SYSTEMS_&_ARCHIVE" : "FEATURED_SYSTEMS"} count={showArchive ? `${featuredVisible.length + archiveVisible.length}_LOADED` : `${featuredVisible.length}_FEATURED`} />
 
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-light mb-5 -mt-3">
               {showArchive
-                ? "Full archive — featured systems up top, the rest as quick-scan rows below."
-                : "Top 6 systems for a quick skim. Full detail lives in my CV — archive holds the rest."}
+                ? "Full archive: Synergify products up top, then independent and client work as quick-scan rows."
+                : "Synergify products first, then independent work. Each card covers the problem, what I built and what changed."}
             </p>
 
             {/* Category Filter Pills (Scrollable on Mobile) — only in archive mode */}
@@ -1527,7 +2075,7 @@ const App = () => {
             <SectionHeader title="INITIATE_CONTACT" count="OPEN_TO_ROLES" />
 
             <div className="mb-4 sm:mb-6">
-              <DownloadCvButton />
+              <CvActionButtons />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3">
@@ -1606,7 +2154,7 @@ const App = () => {
               © {new Date().getFullYear()} {CONFIG.name}. All backend systems operational.
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <DownloadCvButton variant="compact" />
+              <CvActionButtons variant="compact" />
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
                 <span>available_for_hire = <span className="text-emerald-600 dark:text-emerald-400">true</span></span>
