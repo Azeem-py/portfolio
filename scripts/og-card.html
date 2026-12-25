@@ -4,6 +4,25 @@
   <meta charset="UTF-8" />
   <title>Azeem Sanusi — Social Card</title>
   <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: normal;
+      font-weight: 400;
+      src: url("../public/fonts/instrument-serif.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      src: url("../public/fonts/instrument-serif-italic.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 400 800;
+      src: url("../public/fonts/manrope.woff2") format("woff2");
+    }
+
     @page { size: 1200px 630px; margin: 0; }
     * { box-sizing: border-box; }
     html, body {
@@ -12,285 +31,313 @@
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      background: #f8f8f6;
-      font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
-      color: #111;
+      background: #f3f0e9;
+      color: #181a16;
+      font-family: "Manrope", "Liberation Sans", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+
     .canvas {
       position: relative;
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 26%, #ffffff 0%, #fafaf8 48%, #f1f1ed 100%);
+      background: #f3f0e9;
     }
-    .grid {
+
+    .halo {
+      position: absolute;
+      top: -330px;
+      right: -180px;
+      width: 800px;
+      height: 800px;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, rgba(228, 216, 197, 0.95) 0%, rgba(236, 228, 214, 0.55) 38%, rgba(243, 240, 233, 0) 69%);
+    }
+    .mist {
+      position: absolute;
+      left: -220px;
+      bottom: -300px;
+      width: 620px;
+      height: 620px;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, rgba(221, 230, 220, 0.65) 0%, rgba(221, 230, 220, 0) 68%);
+    }
+    .content {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(17, 17, 17, 0.055) 1px, transparent 1px);
-      background-size: 60px 60px;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-    }
-    .column {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 170px;
-      right: 170px;
-      border-left: 1px solid rgba(17, 17, 17, 0.07);
-      border-right: 1px solid rgba(17, 17, 17, 0.07);
+      padding: 40px 64px 34px;
+      display: flex;
+      flex-direction: column;
     }
 
-    .nav {
-      position: absolute;
-      top: 28px;
-      left: 50%;
-      transform: translateX(-50%);
+    .topbar {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 8px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #e7e7e2;
-      border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+      justify-content: space-between;
+      height: 44px;
     }
-    .nav-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #5f5f5a;
-      font-size: 14px;
-      font-weight: 700;
+    .wordmark {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -0.3px;
+      color: #181a16;
     }
-    .nav-icon svg { width: 16px; height: 16px; display: block; }
-    .nav-pill {
-      background: #111;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      margin-left: 2px;
-    }
+    .wordmark span { color: #22503d; }
 
-    .hero {
-      position: absolute;
-      top: 94px;
-      left: 0;
-      right: 0;
-      text-align: center;
-    }
-    .avatar-wrap {
-      width: 94px;
-      height: 94px;
-      margin: 0 auto;
-      padding: 4px;
-      border-radius: 50%;
-      background: #fff;
-      border: 1px solid #e2e2dc;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-    }
-    .avatar {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    h1 {
-      margin: 18px 0 0;
-      font-size: 55px;
-      line-height: 58px;
-      letter-spacing: -2.1px;
-      font-weight: 700;
-      color: #0d0d0d;
-    }
-    .subtitle {
-      max-width: 780px;
-      margin: 14px auto 0;
-      font-size: 20px;
-      line-height: 29px;
-      color: #6b6b66;
-      font-weight: 400;
-    }
-    .buttons {
-      margin-top: 23px;
-      display: flex;
+    .status {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .btn-dark {
-      background: #111;
-      color: #fff;
-      font-size: 19px;
-      font-weight: 700;
-      padding: 15px 28px;
+      gap: 9px;
+      padding: 9px 16px;
       border-radius: 999px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
-    }
-    .btn-light {
-      background: #e9f5e4;
-      color: #255f20;
-      border: 1px solid #d4e8ce;
-      font-size: 19px;
+      border: 1px solid rgba(34, 80, 61, 0.16);
+      background: rgba(34, 80, 61, 0.06);
+      color: #22503d;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 15px 24px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      letter-spacing: 0.01em;
     }
     .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #3da336;
-    }
-
-    .strip {
-      position: absolute;
-      left: 58px;
-      right: 58px;
-      bottom: -46px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-    .card {
-      height: 184px;
-      background: #fff;
-      border: 1px solid #e5e5df;
-      border-radius: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07);
-      overflow: hidden;
-    }
-    .card-top {
-      height: 30px;
-      background: #f4f4f1;
-      border-bottom: 1px solid #e9e9e4;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 0 13px;
-    }
-    .card-dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
-      background: #d4d4cf;
-    }
-    .card-body { padding: 13px 16px; }
-    .card-accent {
-      width: 52px;
-      height: 4px;
       border-radius: 999px;
-      margin-bottom: 11px;
+      background: #22503d;
     }
-    .card-kicker {
-      font-size: 10px;
-      letter-spacing: 1.25px;
+
+    .main {
+      position: relative;
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 62px;
+    }
+
+    .copy { width: 710px; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
-      color: #8a8a85;
-      font-weight: 700;
+      color: #55584f;
     }
-    .card-title {
-      margin-top: 6px;
-      font-size: 21px;
-      line-height: 24px;
-      font-weight: 700;
-      letter-spacing: -0.45px;
-      color: #171717;
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: rgba(34, 80, 61, 0.7);
     }
-    .card-meta {
-      margin-top: 7px;
+
+    h1 {
+      margin: 24px 0 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 73px;
+      line-height: 0.97;
+      letter-spacing: -1.7px;
+      color: #181a16;
+    }
+    h1 em {
+      font-style: italic;
+      color: #22503d;
+    }
+
+    .stats {
+      display: flex;
+      gap: 42px;
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid #dcd6ca;
+      width: 660px;
+    }
+    .stat-value {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 37px;
+      line-height: 1;
+      color: #181a16;
+      white-space: nowrap;
+    }
+    .stat-value span { color: #22503d; }
+    .stat-label {
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      line-height: 1.55;
+      text-transform: uppercase;
+      color: #85847b;
+      max-width: 140px;
+    }
+
+    .visual {
+      position: relative;
+      width: 310px;
+      height: 390px;
+      margin-right: 8px;
+    }
+    .arch-outline {
+      position: absolute;
+      top: -16px;
+      left: 0;
+      width: 282px;
+      height: 352px;
+      transform: translate(16px, 14px);
+      border-radius: 999px 999px 34px 34px;
+      border: 1px solid rgba(24, 26, 22, 0.1);
+    }
+    .portrait {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 282px;
+      height: 352px;
+      overflow: hidden;
+      border-radius: 999px 999px 32px 32px;
+      border: 1px solid rgba(24, 26, 22, 0.1);
+      background: linear-gradient(155deg, #e8dfd1 0%, #d9d0c0 100%);
+      box-shadow: 0 30px 60px -34px rgba(24, 26, 22, 0.5);
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+      display: block;
+    }
+    .star {
+      position: absolute;
+      top: -22px;
+      right: 0;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      border: 1px solid #dcd6ca;
+      background: #faf8f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #22503d;
+      box-shadow: 0 14px 30px -18px rgba(24, 26, 22, 0.35);
+    }
+    .star svg { width: 22px; height: 22px; display: block; }
+
+    .now-card {
+      position: absolute;
+      left: -44px;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1px solid #dcd6ca;
+      background: rgba(250, 248, 243, 0.97);
+      box-shadow: 0 22px 45px -26px rgba(24, 26, 22, 0.4);
+      white-space: nowrap;
+    }
+    .now-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: #85847b;
+    }
+    .now-role {
+      margin-top: 4px;
       font-size: 13px;
-      line-height: 18px;
-      color: #6e6e69;
+      font-weight: 700;
+      line-height: 1;
+      color: #181a16;
     }
+    .now-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      line-height: 1;
+      color: #55584f;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: #85847b;
+    }
+    .footer strong { color: #22503d; }
   </style>
 </head>
 <body>
   <div class="canvas">
-    <div class="grid"></div>
-    <div class="column"></div>
+    <div class="halo"></div>
+    <div class="mist"></div>
 
-    <div class="nav">
-      <div class="nav-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5 12 3l9 7.5" />
-          <path d="M5 9.5V21h14V9.5" />
-          <path d="M9.5 21v-6h5v6" />
-        </svg>
+    <div class="content">
+      <div class="topbar">
+        <div class="wordmark">Azeem Sanusi<span>.</span></div>
+        <div class="status"><span class="dot"></span>Available for new opportunities</div>
       </div>
-      <div class="nav-icon">X</div>
-      <div class="nav-icon">in</div>
-      <div class="nav-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 7 9 6 9-6" />
-        </svg>
-      </div>
-      <div class="nav-pill">devazeem.cv</div>
-    </div>
 
-    <div class="hero">
-      <div class="avatar-wrap">
-        <img class="avatar" src="../public/avatar.png" alt="Azeem Sanusi" />
-      </div>
-      <h1>Hey, I'm Azeem Sanusi.<br>Backend &amp; Platform Engineer</h1>
-      <div class="subtitle">I build payment, identity and multi-tenant systems that hold up in production.<br>16 Synergify products, 6,000+ REST endpoints.</div>
-      <div class="buttons">
-        <div class="btn-dark">Hire Me!</div>
-        <div class="btn-light"><span class="dot"></span>Available for new roles</div>
-      </div>
-    </div>
+      <div class="main">
+        <div class="copy">
+          <div class="eyebrow">Backend &amp; Platform Engineer</div>
+          <h1>
+            I build the backend<br />
+            behind products that<br />
+            <em>can’t afford downtime.</em>
+          </h1>
 
-    <div class="strip">
-      <div class="card">
-        <div class="card-top"><span class="card-dot"></span><span class="card-dot"></span><span class="card-dot"></span></div>
-        <div class="card-body">
-          <div class="card-accent" style="background:#2f9e44;"></div>
-          <div class="card-kicker">Synergify · Core Platform</div>
-          <div class="card-title">Central Hub Solution</div>
-          <div class="card-meta">639 endpoints · 9 products</div>
+          <div class="stats">
+            <div>
+              <div class="stat-value">6,000<span>+</span></div>
+              <div class="stat-label">REST endpoints shipped</div>
+            </div>
+            <div>
+              <div class="stat-value">16</div>
+              <div class="stat-label">Products owned end to end</div>
+            </div>
+            <div>
+              <div class="stat-value">0</div>
+              <div class="stat-label">Double-spend incidents in production</div>
+            </div>
+            <div>
+              <div class="stat-value">99.9<span>%</span></div>
+              <div class="stat-label">Uptime at 50k+ monthly requests</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="arch-outline"></div>
+          <div class="portrait">
+            <img src="../public/avatar.png" alt="Azeem Sanusi" />
+          </div>
+          <div class="star">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.5c.65 5.65 4.85 9.85 10.5 10.5-5.65.65-9.85 4.85-10.5 10.5C11.35 16.85 7.15 12.65 1.5 12 7.15 11.35 11.35 7.15 12 1.5Z" />
+            </svg>
+          </div>
+          <div class="now-card">
+            <span class="dot"></span>
+            <div>
+              <div class="now-label">Currently</div>
+              <div class="now-role">Lead Backend Developer</div>
+              <div class="now-sub">Synergify · Remote</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="card">
-        <div class="card-top"><span class="card-dot"></span><span class="card-dot"></span><span class="card-dot"></span></div>
-        <div class="card-body">
-          <div class="card-accent" style="background:#e8a33a;"></div>
-          <div class="card-kicker">Synergify · Loyalty &amp; POS</div>
-          <div class="card-title">Vemtap</div>
-          <div class="card-meta">1,326 endpoints · offline POS</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-top"><span class="card-dot"></span><span class="card-dot"></span><span class="card-dot"></span></div>
-        <div class="card-body">
-          <div class="card-accent" style="background:#3b82f6;"></div>
-          <div class="card-kicker">Synergify · Workforce</div>
-          <div class="card-title">Listank</div>
-          <div class="card-meta">365 endpoints · 132 API ops</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-top"><span class="card-dot"></span><span class="card-dot"></span><span class="card-dot"></span></div>
-        <div class="card-body">
-          <div class="card-accent" style="background:#8b5cf6;"></div>
-          <div class="card-kicker">Synergify · Marketplace</div>
-          <div class="card-title">247GBS Affiliates</div>
-          <div class="card-meta">139 endpoints · escrow payouts</div>
-        </div>
+
+      <div class="footer">
+        <span><strong>devazeem.cv</strong></span>
+        <span>Payments · Identity · Multi-tenant platforms</span>
       </div>
     </div>
   </div>
